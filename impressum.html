@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Impressum | FORMORA</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at top, #141628, #05070b 65%);
+      color: #f5f7fb;
+      font: 1rem/1.6 Inter, system-ui, sans-serif;
+      min-height: 100vh;
+    }
+    .wrap { width: min(720px, calc(100% - 32px)); margin-inline: auto; }
+    header { border-bottom: 1px solid #303747; padding-block: 18px; }
+    a { color: #6cf7ff; text-underline-offset: .2em; }
+    main { padding-block: clamp(32px, 8vw, 72px); }
+    h1 { font-size: clamp(2.5rem, 8vw, 4rem); line-height: 1.1; margin: 0 0 24px; }
+    h2 { font-size: 1.25rem; margin: 0 0 .5rem; }
+    .card {
+      background: #0e1522;
+      border: 1px solid #303747;
+      border-radius: 24px;
+      padding: clamp(18px, 5vw, 32px);
+      overflow-wrap: anywhere;
+    }
+    .card section + section { margin-top: 24px; }
+    address { font-style: normal; }
+    p { margin: 0; }
+    .notice { margin-bottom: 18px; color: #ffdc91; }
+  </style>
+</head>
+<body>
+  <header><div class="wrap"><a href="index.html">← Zur FORMORA-Startseite</a></div></header>
+  <main class="wrap">
+    <h1>Impressum</h1>
+    <p class="notice">Entwurf – die Betreiberangaben werden vor der Veröffentlichung ergänzt.</p>
+    <div class="card">
+      <section>
+        <h2>Anbieter</h2>
+        <address>
+          FORMORA · 3D-Manufaktur<br>
+          [Vollständiger Name oder Firma mit Rechtsform]<br>
+          [Straße und Hausnummer]<br>
+          [Postleitzahl und Ort]<br>
+          [Land]
+        </address>
+        <!-- Bei juristischen Personen die vertretungsberechtigte Person ergänzen. -->
+      </section>
+      <section>
+        <h2>Kontakt</h2>
+        <p>E-Mail: [Geschäftliche E-Mail-Adresse]<br>
+        Telefon: [Geschäftliche Telefonnummer]</p>
+      </section>
+      <!-- Soweit zutreffend Register, Registernummer, USt-IdNr. und W-IdNr. ergänzen. -->
+    </div>
+  </main>
+</body>
+</html>

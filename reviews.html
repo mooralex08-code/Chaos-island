@@ -1,0 +1,37 @@
+<section id="bewertungen"><div class="wrap reviews">
+<div><div class="eyebrow">Kundenstimmen</div><h2>Bewertungen</h2><p id="average">Bewertungen werden geladen …</p><div id="entries"></div><button class="ghost-btn" id="prev" hidden>Zurück</button> <button class="ghost-btn" id="next" hidden>Weitere Bewertungen</button></div>
+<form id="review"><h3>Wie war dein Einkauf?</h3>
+<div id="stars" aria-label="Sterne vergeben"></div>
+<label>Anzeigename (optional)<input name="nickname" maxlength="32" placeholder="Anonym"></label>
+<label>Deine Erfahrung<textarea name="message" rows="4" required minlength="3" maxlength="600" placeholder="Was hat dir gefallen? Was können wir verbessern?"></textarea></label>
+<p>Für alle Besucher sichtbar. Bitte keine Kontaktdaten oder Links eintragen.</p>
+<button class="btn primary">Bewertung veröffentlichen</button><p role="status" id="feedback"></p></form></div></section>
+<script>
+(()=>{
+const get=id=>document.getElementById(id),form=get('review'),stars=get('stars'),status=get('feedback')
+let rating=0,offset=0
+function paint(){[...stars.children].forEach((b,i)=>{b.style.color=i<rating?'#ffc565':'#657183';b.setAttribute('aria-pressed',i+1===rating)})}
+for(let i=1;i<=5;i++){let b=document.createElement('button');b.type='button';b.textContent='★';b.setAttribute('aria-label',i===1?'1 Stern':i+' Sterne');b.onclick=()=>{rating=i;paint()};stars.append(b)}
+paint()
+async function refresh(){
+try{
+const r=await fetch('/api/reviews?offset='+offset,{cache:'no-store'})
+if(!r.ok)throw Error()
+const {total,mean,items}=await r.json()
+get('average').textContent=total?mean.toFixed(1).replace('.',',')+' von 5 Sternen · '+total+(total===1?' Bewertung':' Bewertungen'):'Noch keine Bewertungen. Teile deine Erfahrung als Erste oder Erster.'
+get('entries').replaceChildren()
+for(const x of items){let a=document.createElement('article');for(const [tag,value] of [['strong','★'.repeat(x.stars)+'☆'.repeat(5-x.stars)],['div',x.nickname+' · '+new Date(x.created).toLocaleDateString('de-DE')],['p',x.message]]){let e=document.createElement(tag);e.textContent=value;a.append(e)}get('entries').append(a)}
+get('next').hidden=offset+10>=total;get('prev').hidden=!offset
+}catch{get('average').textContent='Bewertungen können gerade nicht geladen werden.'}}
+get('prev').onclick=()=>{offset-=10;refresh()};get('next').onclick=()=>{offset+=10;refresh()}
+form.onsubmit=async e=>{
+e.preventDefault()
+if(!rating){status.textContent='Bitte wähle zuerst die Sterne aus.';return}
+const btn=form.querySelector('.primary');btn.disabled=true
+try{const r=await fetch('/api/reviews',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...Object.fromEntries(new FormData(form)),stars:rating})})
+if(!r.ok)throw Error(r.status===429?'Bitte warte eine Minute vor einer weiteren Bewertung.':r.status===400?'Bitte gib mindestens drei Zeichen und keine Links ein.':'Speichern fehlgeschlagen. Bitte versuche es erneut.')
+form.reset();rating=offset=0;paint();status.textContent='Danke! Deine Bewertung wurde veröffentlicht.';await refresh()
+}catch(err){status.textContent=err.message}finally{btn.disabled=false}}
+refresh();setInterval(()=>{if(!document.hidden&&!offset)refresh()},30000)
+})()
+</script>

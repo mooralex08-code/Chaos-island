@@ -1,0 +1,24 @@
+#orderWindow{width:min(540px,95vw);max-height:86dvh;overflow:auto;background:#151d1d;color:white;border:1px solid #495654;border-radius:20px;padding:24px;overflow-wrap:anywhere}
+#orderWindow::backdrop{background:#020807bf;backdrop-filter:blur(5px)}
+.otop{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
+#orderWindow h2{font-size:clamp(22px,4vw,30px);margin:0}
+#orderWindow h3{margin:10px 0;color:#aff5ce}
+#orderWindow p{font-size:15px;line-height:1.55;color:#d0d9d7;margin:12px 0}
+#orderWindow article{border-top:1px solid #455452;padding:20px 0;margin-top:12px}
+#orderWindow progress{display:block;width:100%;accent-color:#aff5ce;height:10px;margin-bottom:10px}
+#orderWindow select{width:100%;padding:12px;border-radius:9px;color:white;background:#223131;margin:16px 0}
+#orderWindow .primary,#manageOrders{display:block;margin:10px 0}
+#myOrders{background:none;border:0;color:#d9dedb;font-size:14px;padding:8px;white-space:nowrap;cursor:pointer}
+#myOrders:hover{color:#aff5ce}
+@media(min-width:981px) and (max-width:1120px){nav{gap:0}nav a:not(.keep),#myOrders{font-size:12px;padding:6px}}
+@media(max-width:980px){#myOrders{font-size:clamp(10px,2.7vw,14px);padding:5px 0}#myOrders span{display:none}nav a:not(.keep){font-size:clamp(10px,2.7vw,14px)}}
+html{scroll-behavior:auto!important;overflow-anchor:none}
+#filters .holo-cat,#products .product,#products{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+#filters .holo-cat:after{display:none}
+#filters{scroll-behavior:auto;scroll-snap-type:none;gap:6px;padding:8px 0}
+#filters .holo-cat{padding:9px 12px}
+#holoShell{margin:10px 0}
+main:has(#products) section{padding-top:18px}
+main:has(#products) .sectionhead{margin:0 0 8px}
+main:has(#products) .sectionhead p,main:has(#products) .eyebrow{display:none}
+@media(max-width:700px){#filters .holo-cat{padding:7px 9px}#filters .hc-name{font-size:12px}#products .pic{height:150px}}

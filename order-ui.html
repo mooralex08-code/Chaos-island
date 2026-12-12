@@ -1,0 +1,88 @@
+<dialog id="orderWindow" aria-labelledby="orderTitle">
+<div class="otop"><h2 id="orderTitle">Meine Bestellungen</h2><button class="ghost-btn" id="dismiss" aria-label="Schließen">✕</button></div>
+<div id="orderContent"></div><p role="status" id="orderNotice"></p>
+</dialog>
+<script>
+(()=>{
+const $=id=>document.getElementById(id), modal=$('orderWindow'), content=$('orderContent'), notice=$('orderNotice')
+const stages=['Bestellung eingegangen','In Bearbeitung','Im 3D-Druck','Versandbereit','Abgeschlossen']
+const euro=n=>(n/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'})
+const date=n=>new Date(n).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})
+let mode='',busy=false
+function add(parent,tag,text,cls=''){let el=document.createElement(tag);el.className=cls;el.textContent=text;parent.append(el);return el}
+function start(title,m){
+ mode=m;$('orderTitle').textContent=title;content.replaceChildren();notice.textContent=''
+ if(!modal.open)modal.showModal()
+}
+$('dismiss').onclick=()=>modal.close()
+modal.onclose=()=>{mode=''}
+async function api(path,body){
+ const res=await fetch('/api/'+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{cache:'no-store'})
+ if(res.status===401){
+ const a=add(content,'a','Mit ChatGPT anmelden','btn primary');a.target='_top';a.href='/signin-with-chatgpt?return_to='+encodeURIComponent('/shop.html#bestellungen')
+ throw Error('Bitte melde dich an. Dein Warenkorb bleibt auf diesem Gerät gespeichert.')
+ }
+ if(res.status===412)throw Error('Das Sortiment hat sich geändert. Bitte lade die Seite neu und prüfe deinen Warenkorb.')
+ if(!res.ok)throw Error(res.status===409?'Die Bestellung wurde bereits geändert. Bitte aktualisieren.':res.status===400?'Bitte prüfe Artikel und Mengen (1 bis 999 Stück).':'Anfrage fehlgeschlagen. Bitte erneut versuchen.')
+ return res.json()
+}
+function lines(parent,items){
+ let sum=0
+ for(const x of items){sum+=x.qty*x.cents;add(parent,'p',x.qty+' × '+x.name+' · '+euro(x.qty*x.cents))}
+ add(parent,'b','Anfragewert: '+euro(sum))
+}
+async function list(admin=false,quiet=false){
+ const path=admin?'manage':'orders'
+ if(!quiet){start(admin?'Aufträge verwalten':'Meine Bestellungen',path);notice.textContent='Wird geladen …'}
+ try{
+ const rows=await api(path)
+ if(mode!==path)return
+ content.replaceChildren();notice.textContent=rows.length?'':'Noch keine Bestellungen.'
+ add(content,'button','Aktualisieren','ghost-btn').onclick=()=>list(admin)
+ for(const x of rows){
+ const card=add(content,'article','')
+ add(card,'small','Nr. '+x.id+' · '+date(x.created))
+ add(card,'h3',stages[x.stage])
+ const bar=add(card,'progress','');bar.max=5;bar.value=x.stage+1
+ add(card,'small','Aktualisiert am '+date(x.updated))
+ if(admin){add(card,'p',x.contact);add(card,'small','Artikel und Preise laut Kundenanfrage – bitte prüfen.')}
+ lines(card,x.items)
+ if(admin){
+ const sel=add(card,'select','');sel.setAttribute('aria-label','Status für Auftrag '+x.id)
+ stages.forEach((s,i)=>sel.add(new Option(s,i,false,i===x.stage)))
+ const btn=add(card,'button','Status speichern','btn primary')
+ btn.onclick=async()=>{btn.disabled=true;try{await api('manage',{id:x.id,stage:+sel.value,previous:x.stage});await list(true)}catch(e){btn.disabled=false;notice.textContent=e.message;add(card,'p',e.message)}}
+ }
+ }
+ }catch(e){notice.textContent=e.message}
+}
+$('myOrders')?.addEventListener('click',()=>list())
+$('manageOrders')?.addEventListener('click',()=>list(true))
+if(location.hash==='#bestellungen')list()
+setInterval(()=>{if(mode==='orders'&&!document.hidden)list(false,true)},30000)
+window.checkout=()=>{
+ if(!cart.length)return alert('Dein Warenkorb ist leer.')
+ if(busy)return
+ start('Anfrage prüfen','checkout')
+ const items=cart.map(({id,name,qty,price})=>({id,name,qty,price:Number(price)}))
+ lines(content,items.map(x=>({...x,cents:Math.round(x.price*100)})))
+ add(content,'p','Unverbindliche Anfrage an FORMORA. Wir speichern die Artikel und deine Konto-E-Mail für Rückfragen. Es erfolgt keine Zahlung.')
+ const btn=add(content,'button','Bestellanfrage absenden','btn primary')
+ let nonce=crypto.randomUUID()
+ const signature=JSON.stringify(items)
+ try{const saved=JSON.parse(localStorage.getItem('pendingOrder'));if(saved?.signature===signature)nonce=saved.nonce;localStorage.setItem('pendingOrder',JSON.stringify({nonce,signature}))}catch{}
+ btn.onclick=async()=>{
+ busy=true;btn.disabled=true;notice.textContent='Wird gespeichert …'
+ try{
+ const {id}=await api('orders',{nonce,items})
+ if(!id)throw Error('Keine Bestätigung erhalten.')
+ if(JSON.stringify(cart.map(({id,name,qty,price})=>({id,name,qty,price:Number(price)})))===signature){cart=[];saveCart();renderCart()}
+ try{localStorage.removeItem('pendingOrder')}catch{}
+ closeCart();start('Bestellung eingegangen','done')
+ add(content,'p','Danke! Deine Anfrage Nr. '+id+' ist bei FORMORA eingegangen.')
+ add(content,'button','Meine Bestellungen','btn primary').onclick=()=>list()
+ }catch(e){notice.textContent=e.message;btn.disabled=false}finally{busy=false}
+ }
+}
+})()
+</script>

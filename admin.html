@@ -1,336 +1,118 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORMORA — Admin</title><style>
-:root{
-  --bg:#05070b;--panel:#0a0f18;--panel2:#0e1522;--txt:#f5f7fb;--muted:#8e99ab;
-  --cyan:#6cf7ff;--violet:#ad7cff;--pink:#ff6ccf;--line:rgba(255,255,255,.10);
-}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{
-  margin:0;background:
-  radial-gradient(circle at 15% 10%,rgba(108,247,255,.08),transparent 30%),
-  radial-gradient(circle at 85% 20%,rgba(173,124,255,.08),transparent 32%),
-  #05070b;color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
-  overflow-x:hidden
-}
-body:before{
-  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
-  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
-  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
-  background-size:42px 42px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 85%);
-}
-a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
-.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
-header{
-  position:sticky;top:0;z-index:50;background:rgba(5,7,11,.72);backdrop-filter:blur(18px);
-  border-bottom:1px solid var(--line)
-}
-.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-weight:900;letter-spacing:.22em;font-size:18px}.brand small{display:block;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-top:4px}
-nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-nav a,.ghost-btn,.btn{
-  border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.035);
-  color:#dce4ef;cursor:pointer;transition:.25s ease
-}
-nav a:hover,.ghost-btn:hover,.btn:hover{transform:translateY(-2px);border-color:rgba(108,247,255,.5);box-shadow:0 8px 30px rgba(108,247,255,.08)}
-.btn.primary{background:linear-gradient(90deg,var(--cyan),#95dfff);color:#071014;border:none;font-weight:800}
-.hero{min-height:calc(100vh - 74px);display:grid;align-items:center;padding:80px 0}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}
-.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
-h1{font-size:clamp(48px,7vw,92px);line-height:.93;margin:15px 0 20px;letter-spacing:-.055em}
-h2{font-size:clamp(32px,4.6vw,58px);margin:0 0 12px;letter-spacing:-.04em}
-p{color:#aab4c4;line-height:1.7}
-.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.visual{
-  min-height:480px;border:1px solid var(--line);border-radius:34px;position:relative;overflow:hidden;
-  background:linear-gradient(145deg,rgba(108,247,255,.07),rgba(173,124,255,.05) 55%,rgba(255,108,207,.05));
-  box-shadow:0 30px 90px rgba(0,0,0,.45)
-}
-.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;filter:blur(4px);animation:float 7s ease-in-out infinite}
-.visual:before{width:280px;height:280px;background:radial-gradient(circle,var(--cyan),transparent 65%);opacity:.15;left:-60px;top:20px}
-.visual:after{width:330px;height:330px;background:radial-gradient(circle,var(--violet),transparent 65%);opacity:.16;right:-80px;bottom:-50px;animation-delay:-3s}
-.print-object{
-  position:absolute;inset:70px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:30px;
-  transform:rotate(-4deg);background:rgba(0,0,0,.22);backdrop-filter:blur(10px)
-}
-.print-object span{font-size:120px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
-@keyframes float{50%{transform:translateY(28px) scale(1.06)}}
-section{padding:86px 0}.sectionhead{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.card,.product{
-  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.025));
-  border-radius:22px;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease
-}
-.card:hover,.product:hover{transform:translateY(-6px);border-color:rgba(108,247,255,.35);box-shadow:0 20px 55px rgba(0,0,0,.28)}
-.card{padding:22px}.card b{font-size:20px}.card .icon{font-size:36px;margin-bottom:14px}
-.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-.pic{height:210px;background:linear-gradient(145deg,#111826,#0a0f18);display:grid;place-items:center;overflow:hidden}
-.pic img{width:100%;height:100%;object-fit:cover}.pic .fallback{font-size:72px}
-.info{padding:18px}.info h3{margin:0 0 8px}.info p{font-size:14px;min-height:48px}
-.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.price{font-size:20px;font-weight:800}
-.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.filter{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#dce4ef;border-radius:999px;padding:10px 13px;cursor:pointer}.filter.active{border-color:var(--cyan);color:var(--cyan)}
-.search{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#0b111c;color:#fff;padding:0 14px;margin:8px 0 20px}
-.drawer{
-  position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:#080d15;z-index:90;
-  transform:translateX(105%);transition:.3s ease;border-left:1px solid var(--line);padding:22px;overflow:auto
-}
-.drawer.open{transform:none}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;z-index:80;transition:.25s}.overlay.show{opacity:1;pointer-events:auto}
-.cartrow{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
-.cart-controls{display:flex;gap:5px;justify-content:flex-end;margin-top:7px}.cart-controls button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#0d1420;color:#fff}
-.footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
-.magic-line{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),var(--pink),transparent);opacity:.6}
-.reveal{opacity:0;transform:translateY(18px);transition:.7s ease}.reveal.show{opacity:1;transform:none}
-.cursor-ring,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;mix-blend-mode:screen}
-.cursor-ring{width:34px;height:34px;border:1px solid rgba(108,247,255,.8);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 18px rgba(108,247,255,.25);transition:width .18s,height .18s,border-color .18s}
-.cursor-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 14px var(--cyan)}
-body.cursor-hover .cursor-ring{width:52px;height:52px;border-color:var(--pink)}
-body.cursor-down .cursor-ring{width:24px;height:24px}
-.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
-.admin-side{border-right:1px solid var(--line);padding:24px;position:sticky;top:0;height:100vh;background:#080d15}
-.admin-main{padding:32px}.admin-panel{border:1px solid var(--line);border-radius:20px;padding:20px;background:#0a101a;margin-bottom:20px}
-.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.admin-field{display:flex;flex-direction:column;gap:7px}.admin-field.full{grid-column:1/-1}
-.admin-field input,.admin-field textarea,.admin-field select{background:#0b111c;border:1px solid var(--line);border-radius:12px;color:#fff;padding:11px}
-.admin-product{display:grid;grid-template-columns:1fr 140px 150px auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
-.login{min-height:100vh;display:grid;place-items:center;padding:30px}.login-box{width:min(430px,100%);border:1px solid var(--line);border-radius:24px;padding:24px;background:#0a101a}
-@media (pointer:coarse){.cursor-ring,.cursor-dot{display:none!important}}
-@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.visual{min-height:360px}.grid,.products{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-shell{grid-template-columns:1fr}.admin-side{height:auto;position:relative;border-right:0;border-bottom:1px solid var(--line)}}
-@media(max-width:620px){nav a:not(.keep){display:none}.grid,.products{grid-template-columns:1fr}.hero{padding:50px 0}.visual{min-height:300px}.print-object{inset:45px}.admin-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-product{grid-template-columns:1fr}.nav{height:auto;padding:14px 0}}
-
-@media (pointer:fine){
-  html,body,a,button,input,select,textarea,.product,.card,.inspire,.ghost-btn,.btn{cursor:none!important}
-}
-
-
-.review-admin{margin-top:28px;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px;background:rgba(255,255,255,.03)}
-.review-admin-item{display:grid;grid-template-columns:1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
-.review-admin-item:last-child{border-bottom:0}
-.review-admin-stars{color:#ffe38b}
-.review-delete{border:1px solid rgba(255,108,160,.35);background:rgba(255,50,100,.08);color:#ff9cbd;border-radius:12px;padding:9px 12px;cursor:pointer}
-
-</style></head>
-<body><div class="cursor-ring"></div><div class="cursor-dot"></div>
-<div style="position:fixed;top:14px;left:14px;z-index:100"><a href="index.html" class="btn">← Zur Webseite</a></div><div id="login" class="login"><div class="login-box">
-<div class="eyebrow">FORMORA ADMIN · NEU</div><h2>Website verwalten</h2><p>Nur für die Verwaltung dieser Browser-Version.</p>
-<div class="admin-field"><label>Benutzername</label><input id="user"></div>
-<div class="admin-field" style="margin-top:12px"><label>Passwort</label><input id="pass" type="password"></div>
-<button id="loginBtn" class="btn primary" style="width:100%;margin-top:16px">Einloggen</button>
-<p id="loginMsg"></p>
-</div></div>
-<div id="adminApp" style="display:none" class="admin-shell">
-<aside class="admin-side"><a class="brand" href="index.html">FORMORA<small>ADMIN CONTROL</small></a><p>Produkte und Seitentexte bearbeiten.</p><button id="logout" class="btn">Abmelden</button></aside>
-<main class="admin-main">
-<h2>Website verwalten</h2>
-<div class="admin-panel"><h3>Allgemeine Einstellungen</h3><div class="admin-grid">
-<div class="admin-field"><label>Markenname</label><input id="aBrand"></div>
-<div class="admin-field"><label>E-Mail</label><input id="aEmail"></div>
-<div class="admin-field full"><label>Untertitel</label><input id="aTagline"></div>
-<div class="admin-field full"><label>Hero Überschrift</label><input id="aHeroTitle"></div>
-<div class="admin-field full"><label>Hero Text</label><textarea id="aHeroText"></textarea></div>
-</div><button id="saveGeneral" class="btn primary" style="margin-top:14px">Speichern</button></div>
-<div class="admin-panel"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>Produkte</h3><button id="addProduct" class="btn">+ Produkt</button></div><div id="adminProducts"></div></div>
-<div class="admin-panel"><h3>Backup</h3><p>Damit kannst du deine Änderungen sichern und auf einen anderen Browser übertragen.</p><button id="exportBtn" class="btn">Backup herunterladen</button><input id="importFile" type="file" accept=".json" style="margin-top:10px"></div>
-
-<section class="review-admin" id="reviewAdminSection">
-  <h2>Bewertungen verwalten</h2>
-  <p>Hier kannst du gespeicherte Bewertungen auf diesem Gerät löschen.</p>
-  <div id="adminReviewList"></div>
-</section>
-
-</main></div>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORMORA · Verwaltung</title><style>
+*{box-sizing:border-box}body{margin:0;color:#f5faf7;background:#101415;font:16px/1.5 system-ui;--mint:#aff5ce;color-scheme:dark}main,header{width:min(1060px,93%);margin:auto}header,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #33413c;justify-content:space-between}header b{letter-spacing:.15em}button,input,textarea,select,.btn{font:inherit;border:1px solid #40504d;color:inherit;border-radius:11px;background:#1a2221;padding:11px 15px;min-height:46px;max-width:100%}button,.btn{cursor:pointer;text-decoration:none;font-weight:600}button:hover,.btn:hover{border-color:var(--mint)}.primary{background:var(--mint);color:#0d2820}button:disabled{opacity:.55}input,textarea{width:100%;margin-top:5px;background:#101415}label,small,p{color:#bdcbc5}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:28px 0 15px}h2{margin:0 0 14px}.tools{margin:18px 0}.tools input{flex:1;min-width:180px;margin:0}#list{border:1px solid #35443e;border-radius:18px;background:#171e1d;overflow:hidden}.entry{display:grid;align-items:center;grid-template-columns:66px 1fr auto auto;gap:16px;padding:14px;border-bottom:1px solid #32403b}.entry img,.blank{width:66px;height:66px;object-fit:cover;border-radius:12px;background:#263a32}.blank{display:grid;place-items:center;color:var(--mint);font-size:24px}.entry div{overflow-wrap:anywhere;min-width:0}.entry small{display:block}.entry strong{white-space:nowrap}dialog,details{background:#192120;border:1px solid #394641;border-radius:18px;padding:22px}details{margin:20px 0}summary{cursor:pointer;font-size:18px;font-weight:bold}dialog{color:inherit;width:min(560px,96vw);max-height:92dvh;overflow:auto}dialog::backdrop{background:#000b}form{display:grid;gap:14px;margin-top:16px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}#preview{width:110px;height:100px;object-fit:contain;background:#101415;border-radius:12px}.danger{color:#ffb6a9}.actions{position:sticky;bottom:-22px;background:#192120;padding:12px 0;justify-content:flex-end}.feedback{color:var(--mint);overflow-wrap:anywhere}#notice:not(:empty){position:sticky;top:8px;z-index:2;background:#203d31;border-radius:12px;padding:12px}main{padding-bottom:80px}
+@media(max-width:650px){.entry{grid-template-columns:54px 1fr auto;gap:8px;padding:12px}.entry img,.blank{width:54px;height:54px;grid-row:span 2}.entry strong{grid-column:2;grid-row:2}.entry button{grid-column:3;grid-row:1/3;font-size:14px;padding:9px}.tools input{flex-basis:100%}.split{grid-template-columns:1fr}dialog,details{padding:15px}.actions{bottom:-15px}.row{gap:7px}.actions button{flex:1;padding:9px;font-size:14px}header b{width:100%}}
+</style></head><body>
+<header><b>FORMORA / ADMIN</b><div class="row"><a class="btn" href="/shop.html">Zum Shop</a><a href="/signout-with-chatgpt?return_to=/" target="_top" class="btn">Abmelden</a></div></header>
+<main><h1>Shop verwalten</h1>
+<div class="row"><button id="manageOrders">Aufträge verwalten</button><button onclick="document.querySelector('details').open=true;document.querySelector('details').scrollIntoView()">Shop-Einstellungen</button></div>
+<p id="notice" role="status" class="feedback"></p>
+<div class="tools"><h2 style="margin:0">Produkte <small id="amount"></small></h2><input id="find" type="search" aria-label="Produkte durchsuchen" placeholder="Name oder Kategorie"><button class="primary" id="create">+ Produkt hinzufügen</button></div>
+<div id="list"></div>
+<details><summary>Shop-Einstellungen</summary><form id="settings">
+<label>Shopname<input name="brand" maxlength="48" required></label>
+<label>Unterzeile<input name="tagline" maxlength="100"></label>
+<label>Überschrift der Startseite<input name="heroTitle" maxlength="160" required></label>
+<label>Beschreibung<textarea name="heroText" maxlength="900" rows="4"></textarea></label>
+<label>Kontakt-E-Mail<input name="email" type="email" maxlength="254"></label>
+<button class="primary">Einstellungen speichern</button></form></details>
+<details><summary>Datensicherung</summary><p>Produkte, Bilder und Shop-Einstellungen als JSON sichern oder aus einer Sicherung laden.</p><button id="backup">Backup herunterladen</button><label> Sicherung auswählen<input type="file" id="restore" accept=".json"></label></details>
+</main>
+<dialog id="edit" aria-labelledby="heading"><h2 id="heading"></h2><form id="editor">
+<label>Produktname<input name="name" maxlength="150" required></label>
+<div class="split"><label>Preis in €<input name="price" type="text" inputmode="decimal" placeholder="19,90" required></label><label>Kategorie<input name="cat" list="categories" maxlength="50" required></label></div><datalist id="categories"></datalist>
+<label>Beschreibung<textarea rows="3" maxlength="900" name="desc"></textarea></label>
+<label>Produktbild auswählen<input type="file" accept="image/*" id="file"></label><div class="row" id="photoBox"><img id="preview" alt="Bildvorschau"><button type="button" id="removePhoto">Bild entfernen</button></div>
+<div class="feedback" role="status" id="error"></div>
+<div class="row actions"><button type="button" id="delete" class="danger">Löschen</button><button type="button" id="cancel">Abbrechen</button><button class="primary" id="save">Speichern</button></div>
+</form></dialog>
 <script>
-const DEFAULT_DATA = {"brand": "FORMORA", "tagline": "3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR", "heroTitle": "Du denkst es. Wir drucken es.", "heroText": "3D-Druck für Modellbau, Figuren, Ersatzteile, Technik, Deko, Haushalt und personalisierte Ideen.", "email": "deine-email@beispiel.de", "products": [{"id": "p1", "cat": "Modellbau", "name": "Diorama Detail Set", "price": 14.9, "desc": "Kleine Details und Zubehörteile für Modellbau-Projekte.", "image": ""}, {"id": "p2", "cat": "Modellbau", "name": "Fahrzeug Detailteil", "price": 17.9, "desc": "Detailteil für Fahrzeuge, Panzer und Modellbauprojekte.", "image": ""}, {"id": "p3", "cat": "Figuren", "name": "Fantasy Büste", "price": 28.9, "desc": "3D-gedruckte Büste zum Sammeln, Bemalen oder Verschenken.", "image": ""}, {"id": "p4", "cat": "Figuren", "name": "Miniaturen Set", "price": 19.9, "desc": "Mehrere kleine Figuren als Demo-Produkt.", "image": ""}, {"id": "p5", "cat": "Ersatzteile", "name": "Ersatzclip Set", "price": 6.9, "desc": "Praktische Ersatzclips als Beispiel für funktionalen 3D-Druck.", "image": ""}, {"id": "p6", "cat": "Technik", "name": "Universal Adapter", "price": 12.9, "desc": "Adapter, Halterungen und technische Bauteile.", "image": ""}, {"id": "p7", "cat": "Technik", "name": "Controller Dock", "price": 18.9, "desc": "Schlichter Halter für Controller und Gaming-Zubehör.", "image": ""}, {"id": "p8", "cat": "Deko", "name": "Design Vase", "price": 22.9, "desc": "Geometrische Vase mit moderner Oberflächenstruktur.", "image": ""}, {"id": "p9", "cat": "Haushalt", "name": "Kabel Organizer", "price": 8.9, "desc": "Kleine Ordnungshilfe für Arbeitsplatz und Zuhause.", "image": ""}, {"id": "p10", "cat": "Haushalt", "name": "Werkzeughalter", "price": 16.9, "desc": "3D-gedruckter Halter für Werkstatt oder Hobbyraum.", "image": ""}, {"id": "p11", "cat": "Personalisiert", "name": "Namensschild Custom", "price": 13.9, "desc": "Personalisiertes Schild mit Wunschname oder kurzem Text.", "image": ""}, {"id": "p12", "cat": "Personalisiert", "name": "Logo Schlüsselanhänger", "price": 9.9, "desc": "Schlüsselanhänger mit individuellem Namen oder Logo.", "image": ""}, {"id": "p13", "cat": "Gaming", "name": "Headset Stand Pro", "price": 21.9, "desc": "Futuristischer Stand für Headsets mit cleanem FORMORA Look.", "image": ""}, {"id": "p14", "cat": "Gaming", "name": "Desk Token Set", "price": 11.9, "desc": "Kleine 3D-Objekte und Marker für Gaming- und Desk-Setups.", "image": ""}, {"id": "p15", "cat": "Geschenke", "name": "Message Cube", "price": 16.9, "desc": "Personalisierbarer Würfel mit Name, Datum oder kurzer Botschaft.", "image": ""}, {"id": "p16", "cat": "Geschenke", "name": "Mini Memory Plaque", "price": 18.9, "desc": "Kleine personalisierte Erinnerungsplatte für besondere Momente.", "image": ""}]};
-function loadData(){
-  try{
-    const raw=localStorage.getItem("formoraData");
-    return raw?JSON.parse(raw):JSON.parse(JSON.stringify(DEFAULT_DATA));
-  }catch(e){return JSON.parse(JSON.stringify(DEFAULT_DATA))}
-}
-function saveData(data){localStorage.setItem("formoraData",JSON.stringify(data))}
-function money(v){return Number(v||0).toLocaleString("de-DE",{style:"currency",currency:"EUR"})}
-let cart=[];
-const CART_KEY="formoraCart_v3";
-const CART_DB="formoraShopDB";
-const CART_STORE="state";
-
-function readLocalCart(){
-  try{
-    const keys=[CART_KEY,"formoraCart_v2","formoraCart"];
-    for(const key of keys){
-      const raw=localStorage.getItem(key);
-      if(raw){
-        const parsed=JSON.parse(raw);
-        if(Array.isArray(parsed)) return parsed;
-      }
-    }
-  }catch(e){}
-  return [];
-}
-
-function openCartDB(){
-  return new Promise((resolve,reject)=>{
-    if(!("indexedDB" in window)) return reject(new Error("no indexedDB"));
-    const req=indexedDB.open(CART_DB,1);
-    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(CART_STORE))db.createObjectStore(CART_STORE)};
-    req.onsuccess=()=>resolve(req.result);
-    req.onerror=()=>reject(req.error);
-  });
-}
-
-async function readDBCart(){
-  try{
-    const db=await openCartDB();
-    return await new Promise(resolve=>{
-      const tx=db.transaction(CART_STORE,"readonly");
-      const req=tx.objectStore(CART_STORE).get(CART_KEY);
-      req.onsuccess=()=>resolve(Array.isArray(req.result)?req.result:[]);
-      req.onerror=()=>resolve([]);
-    });
-  }catch(e){return []}
-}
-
-async function writeDBCart(){
-  try{
-    const db=await openCartDB();
-    await new Promise(resolve=>{
-      const tx=db.transaction(CART_STORE,"readwrite");
-      tx.objectStore(CART_STORE).put(cart,CART_KEY);
-      tx.oncomplete=()=>resolve();
-      tx.onerror=()=>resolve();
-    });
-  }catch(e){}
-}
-
-function saveCart(){
-  try{
-    const raw=JSON.stringify(cart);
-    localStorage.setItem(CART_KEY,raw);
-    localStorage.setItem("formoraCart_v2",raw);
-    localStorage.setItem("formoraCart",raw);
-  }catch(e){}
-  writeDBCart();
-}
-
-async function restoreCart(){
-  const local=readLocalCart();
-  const db=await readDBCart();
-  cart=(local && local.length)?local:db;
-  if(!Array.isArray(cart))cart=[];
-  saveCart();
-  renderCart();
-}
-
-function clearCartStorage(){
-  cart=[];
-  try{
-    localStorage.removeItem(CART_KEY);
-    localStorage.removeItem("formoraCart_v2");
-    localStorage.removeItem("formoraCart");
-  }catch(e){}
-  writeDBCart();
-  renderCart();
-}
-
-cart=readLocalCart();
-window.addEventListener("pagehide",saveCart);
-window.addEventListener("beforeunload",saveCart);
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden")saveCart()});
-
-function addCart(p){const x=cart.find(i=>i.id===p.id);if(x)x.qty++;else cart.push({...p,qty:1});saveCart();renderCart();showCartToast(p.name)}
-function renderCart(){
-  const count=document.getElementById("count"),items=document.getElementById("items"),sum=document.getElementById("sum");
-  if(!count||!items||!sum)return;
-  count.textContent=cart.reduce((a,x)=>a+x.qty,0);
-  sum.textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));
-  if(!cart.length){items.innerHTML="<p>Dein Warenkorb ist noch leer.</p>";return}
-  items.innerHTML="";
-  cart.forEach(x=>{
-    const row=document.createElement("div");row.className="cartrow";
-    row.innerHTML=`<div><b>${x.name}</b><br><small>${money(x.price)} pro Stück</small></div><div style="text-align:right"><b>${money(x.price*x.qty)}</b><div class="cart-controls"><button data-act="dec" data-id="${x.id}">−</button><button disabled>${x.qty}</button><button data-act="inc" data-id="${x.id}">+</button><button data-act="del" data-id="${x.id}">×</button></div></div>`;
-    items.appendChild(row)
-  })
-}
-function openCart(){document.getElementById("drawer")?.classList.add("open");document.getElementById("overlay")?.classList.add("show")}
-function closeCart(){document.getElementById("drawer")?.classList.remove("open");document.getElementById("overlay")?.classList.remove("show")}
-document.addEventListener("click",e=>{
-  const add=e.target.closest("[data-add-product]");if(add){const d=loadData();const p=d.products.find(x=>x.id===add.dataset.addProduct);if(p)addCart(p)}
-  const act=e.target.closest("[data-act]");if(act){const x=cart.find(i=>i.id===act.dataset.id);if(!x)return;if(act.dataset.act==="inc")x.qty++;if(act.dataset.act==="dec")x.qty--;if(act.dataset.act==="del"||x.qty<=0)cart=cart.filter(i=>i.id!==act.dataset.id);saveCart();renderCart()}
-});
-document.addEventListener("DOMContentLoaded",()=>{
-  const d=loadData();
-  document.querySelectorAll("[data-brand]").forEach(x=>x.textContent=d.brand);
-  document.querySelectorAll("[data-tagline]").forEach(x=>x.textContent=d.tagline);
-  document.getElementById("cartBtn")?.addEventListener("click",openCart);
-  document.getElementById("closeCart")?.addEventListener("click",closeCart);
-  document.getElementById("overlay")?.addEventListener("click",closeCart);
-  const order=document.getElementById("order");
-  if(order)order.onclick=()=>{
-    if(!cart.length)return alert("Der Warenkorb ist leer.");
-    const lines=cart.map(x=>`${x.qty}x ${x.name} – ${money(x.price*x.qty)}`);
-    const total=money(cart.reduce((a,x)=>a+x.price*x.qty,0));
-    const mail=`mailto:${d.email}?subject=${encodeURIComponent("FORMORA Bestellanfrage")}&body=${encodeURIComponent(lines.join("\n")+"\n\nGesamt: "+total)}`;
-    location.href=mail;
-  };
-  const obs=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add("show")}),{threshold:.12});
-  document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
-  if(matchMedia("(pointer:fine)").matches){
-    const ring=document.querySelector(".cursor-ring"),dot=document.querySelector(".cursor-dot");
-    let rx=0,ry=0,mx=0,my=0;
-    addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px"});
-    function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop)}loop();
-    document.querySelectorAll("a,button,input,select,textarea,.product,.card").forEach(el=>{
-      el.addEventListener("mouseenter",()=>document.body.classList.add("cursor-hover"));
-      el.addEventListener("mouseleave",()=>document.body.classList.remove("cursor-hover"));
-    });
-    addEventListener("mousedown",()=>document.body.classList.add("cursor-down"));addEventListener("mouseup",()=>document.body.classList.remove("cursor-down"));
-  }
-  renderCart();
-  restoreCart();
-});
-</script>
-<script>
-function adminRender(){
- const d=loadData();aBrand.value=d.brand;aEmail.value=d.email;aTagline.value=d.tagline;aHeroTitle.value=d.heroTitle;aHeroText.value=d.heroText;
- adminProducts.innerHTML="";
- d.products.forEach((p,idx)=>{
-   const row=document.createElement("div");row.className="admin-product";
-   row.innerHTML=`<input value="${p.name.replaceAll('"','&quot;')}" data-f="name" data-i="${idx}"><input type="number" step="0.01" value="${p.price}" data-f="price" data-i="${idx}"><input value="${p.cat}" data-f="cat" data-i="${idx}"><button class="btn" data-del="${idx}">Löschen</button><textarea style="grid-column:1/-1" data-f="desc" data-i="${idx}">${p.desc}</textarea><input style="grid-column:1/-1" placeholder="Bild-URL oder data:image/..." value="${p.image||""}" data-f="image" data-i="${idx}">`;
-   adminProducts.appendChild(row)
- })
-}
-document.addEventListener("DOMContentLoaded",()=>{
- const show=()=>{login.style.display="none";adminApp.style.display="grid";adminRender()};
- if(sessionStorage.getItem("formoraAdmin")==="1")show();
- loginBtn.onclick=()=>{if(user.value==="Admin"&&pass.value==="123"){sessionStorage.setItem("formoraAdmin","1");show()}else loginMsg.textContent="Login falsch."};
- logout.onclick=()=>{sessionStorage.removeItem("formoraAdmin");location.reload()};
- saveGeneral.onclick=()=>{const d=loadData();d.brand=aBrand.value;d.email=aEmail.value;d.tagline=aTagline.value;d.heroTitle=aHeroTitle.value;d.heroText=aHeroText.value;saveData(d);alert("Gespeichert.")};
- adminProducts.addEventListener("input",e=>{const f=e.target.dataset.f,i=e.target.dataset.i;if(f===undefined||i===undefined)return;const d=loadData();d.products[+i][f]=f==="price"?Number(e.target.value):e.target.value;saveData(d)});
- adminProducts.addEventListener("click",e=>{const b=e.target.closest("[data-del]");if(!b)return;const d=loadData();d.products.splice(+b.dataset.del,1);saveData(d);adminRender()});
- addProduct.onclick=()=>{const d=loadData();d.products.push({id:"p"+Date.now(),cat:"Neu",name:"Neues Produkt",price:0,desc:"Beschreibung",image:""});saveData(d);adminRender()};
- exportBtn.onclick=()=>{const blob=new Blob([JSON.stringify(loadData(),null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="formora-backup.json";a.click();URL.revokeObjectURL(a.href)};
- importFile.onchange=async()=>{const f=importFile.files[0];if(!f)return;try{const d=JSON.parse(await f.text());saveData(d);adminRender();alert("Backup importiert.")}catch(e){alert("Ungültige Datei.")}}
-})
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded",()=>{
- const KEY="formoraReviews_v1", box=document.getElementById("adminReviewList");
- if(!box)return;
- function read(){try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
- function save(v){localStorage.setItem(KEY,JSON.stringify(v))}
- function esc(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
- function render(){
-   const r=read().slice().reverse();
-   if(!r.length){box.innerHTML="<p>Noch keine Bewertungen gespeichert.</p>";return}
-   box.innerHTML=r.map(x=>`<div class="review-admin-item">
-      <div><b>${esc(x.name)}</b><div class="review-admin-stars">${"★".repeat(x.stars)}${"☆".repeat(5-x.stars)}</div><p>${esc(x.text)}</p></div>
-      <button class="review-delete" data-review-delete="${x.id}" type="button">Löschen</button>
-   </div>`).join("");
+const state=__CATALOG__, $=id=>document.getElementById(id), editor=$('editor'),edit=$('edit')
+let active=null,image='',saving=false
+function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function draw(){
+ const list=$('list'),q=$('find').value.trim().toLowerCase()
+ list.replaceChildren();$('amount').textContent=state.data.products.length
+ for(const p of state.data.products){
+ if(!(p.name+' '+p.cat).toLowerCase().includes(q))continue
+ const row=add(list,'div','');row.className='entry'
+ if(p.image){const img=add(row,'img','');img.alt='';img.loading='lazy';img.src=p.image}else add(row,'div',p.name[0]).className='blank'
+ const info=add(row,'div','');add(info,'b',p.name);add(info,'small',p.cat)
+ add(row,'strong',p.price.toLocaleString('de-DE',{style:'currency',currency:'EUR'}))
+ add(row,'button','Bearbeiten').onclick=()=>openEditor(p)
  }
- box.addEventListener("click",e=>{
-   const b=e.target.closest("[data-review-delete]");if(!b)return;
-   if(!confirm("Diese Bewertung wirklich löschen?"))return;
-   save(read().filter(x=>x.id!==b.dataset.reviewDelete));render();
- });
- render();
-});
-</script>
-
-</body></html>
+ if(!list.children.length)add(list,'p','Keine Produkte gefunden.').style.padding='16px'
+}
+function settings(){for(const e of $('settings').elements)if(e.name)e.value=state.data[e.name]||''}
+function preview(src){image=src;$('photoBox').style.display=src?'flex':'none';if(src)$('preview').src=src;else $('preview').removeAttribute('src')}
+function openEditor(p){
+ active=p;editor.reset();$('error').textContent='';$('heading').textContent=p?'Produkt bearbeiten':'Produkt hinzufügen'
+ $('delete').hidden=!p
+ for(const k of ['name','cat','price','desc'])editor.elements.namedItem(k).value=k==='price'&&p?p.price.toFixed(2).replace('.',','):p?.[k]||''
+ $('categories').replaceChildren(...Array.from(new Set(state.data.products.map(x=>x.cat)),c=>new Option(c,c)))
+ preview(p?.image||'');edit.showModal()
+}
+async function request(path,body){
+ const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':typeof body==='string'?'application/json':'image/jpeg'},body})
+ if(!r.ok)throw Error(r.status===409?'Der Katalog wurde inzwischen geändert. Bitte neu laden.':r.status===403?'Bitte erneut mit dem Inhaberkonto anmelden.':'Speichern fehlgeschlagen. Prüfe Eingaben, Bildgröße und Sonderzeichen wie < oder >.')
+ return r.json()
+}
+async function persist(data){
+ if(saving)return
+ saving=true
+ const out=edit.open?$('error'):$('notice')
+ out.textContent='Wird gespeichert …'
+ try{
+ const result=await request('catalog',JSON.stringify({revision:state.revision,data}))
+ state.revision=result.revision;state.data=data
+ if(edit.open)edit.close()
+ draw();$('notice').textContent='Gespeichert. Die Änderungen sind jetzt im Shop sichtbar.'
+ return true
+ }catch(e){out.textContent=e.message}finally{saving=false}
+}
+function dataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
+async function resize(file){
+ const img=new Image();img.src=await dataURL(file);await img.decode()
+ const c=document.createElement('canvas'),ctx=c.getContext('2d')
+ for(const size of [1440,1080,800,540]){
+ const ratio=Math.min(1,size/Math.max(img.width,img.height))
+ c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio))
+ ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
+ const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.84))
+ if(blob&&blob.size<600000)return blob
+ }
+ throw Error('Bild zu groß')
+}
+$('file').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ $('save').disabled=true;$('error').textContent='Bild wird vorbereitet …'
+ try{const blob=await resize(file);if(file===e.target.files[0]){preview(await dataURL(blob));$('error').textContent=''}}catch{$('error').textContent='Bild konnte nicht geladen werden. Bitte JPG oder PNG auswählen.'}finally{$('save').disabled=false}
+}
+$('removePhoto').onclick=()=>{preview('');$('file').value=''}
+$('cancel').onclick=()=>edit.close()
+$('find').oninput=draw;$('create').onclick=()=>openEditor(null)
+$('delete').onclick=async()=>{if(active&&confirm('„'+active.name+'“ aus dem Shop löschen?'))await persist({...state.data,products:state.data.products.filter(p=>p.id!==active.id)})}
+async function upload(src){if(!src||src.startsWith('/photo/'))return src||''
+ if(!src.startsWith('data:image/'))throw Error('Bitte Bilder als Dateien hochladen.')
+ return (await request('photo',await resize(await (await fetch(src)).blob()))).image}
+editor.onsubmit=async e=>{
+ e.preventDefault()
+ const p=Object.fromEntries(new FormData(editor))
+ if(!/^\d{1,6}([.,]\d{1,2})?$/.test(p.price.trim())||+p.price.replace(',','.')>100000){$('error').textContent='Bitte einen gültigen Preis eingeben, z. B. 19,90.';return}
+ p.price=+p.price.replace(',','.');p.name=p.name.trim();p.cat=p.cat.trim();p.id=active?.id||crypto.randomUUID()
+ $('save').disabled=true;$('error').textContent='Wird gespeichert …'
+ try{p.image=await upload(image)
+ const products=active?state.data.products.map(x=>x.id===p.id?p:x):[p,...state.data.products]
+ if(await persist({...state.data,products})){$('find').value='';draw()}
+ }catch(err){$('error').textContent=err.message}finally{$('save').disabled=false}
+}
+$('settings').onsubmit=e=>{e.preventDefault();persist({...state.data,...Object.fromEntries(new FormData(e.target))})}
+$('backup').onclick=async()=>{
+ try{const d=structuredClone(state.data)
+ for(const p of d.products)if(p.image){const r=await fetch(p.image);if(!r.ok)throw Error();p.image=await dataURL(await r.blob())}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='formora-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ }catch{$('notice').textContent='Backup konnte nicht erstellt werden.'}}
+$('restore').onchange=async e=>{
+ const f=e.target.files[0];if(!f||!confirm('Aktuellen Katalog und Einstellungen durch diese Sicherung ersetzen?'))return
+ try{const d=JSON.parse(await f.text());for(const p of d.products)p.image=await upload(p.image);if(await persist(d))settings()}catch(err){$('notice').textContent='Import fehlgeschlagen. '+err.message}finally{e.target.value=''}}
+draw();settings()
+</script></body></html>

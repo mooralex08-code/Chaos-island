@@ -1,0 +1,12 @@
+.adminLink{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;border:1px solid #53655f;border-radius:24px;padding:11px 16px;font:600 14px system-ui;color:#dcf7ed!important;background:#182321;box-shadow:0 4px 20px #0004;text-decoration:none}
+.adminLink:hover{border-color:#aff5ce}.footer{padding-bottom:85px!important}
+body:has(.drawer.open) .adminLink{display:none}
+.product,.info,.hero-grid>*,.cartrow>*,.brand,.wrap{min-width:0;overflow-wrap:anywhere}
+.product .meta{flex-wrap:wrap}.product .pic img{object-fit:contain;display:block;min-height:0}
+.product .pic{background:#1b2223;grid-template-rows:100%}
+.brand{max-width:245px}.brand [data-brand]{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer{height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#filters{display:flex;flex-wrap:wrap}#filters .holo-cat{min-height:40px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:980px){header .brand{display:block;width:calc(100% - 155px)}header nav{width:100%;max-width:none;display:flex;gap:4px;flex-wrap:wrap}header nav a:not(.keep),header #myOrders{display:flex;align-items:center;min-height:36px;font-size:13px;padding:2px 3px}input,textarea,select{font-size:16px!important}.hero-grid{gap:22px}.adminLink{font-size:13px;padding:10px 14px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
+@media(max-height:520px){header{position:relative!important}.adminLink{padding:8px 12px}}

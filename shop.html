@@ -167,47 +167,13 @@ body.cursor-down .cursor-ring{width:24px;height:24px}
 .cart-save-note{font-size:12px;color:#95a6b8;margin:-5px 0 15px}.danger-lite{width:100%;margin-top:10px}
 @media(max-width:700px){.category-wow-head{padding:26px 20px 155px}.category-orb{right:calc(50% - 70px);top:auto;bottom:18px;width:140px;height:140px}}
 
-
-.intro-screen{position:fixed;inset:0;z-index:9999;background:#05080d;display:grid;place-items:center;transition:opacity .7s ease,visibility .7s ease}
-.intro-screen.hide{opacity:0;visibility:hidden;pointer-events:none}
-.intro-core{text-align:center;position:relative}
-.intro-logo{font-size:clamp(46px,10vw,100px);font-weight:950;letter-spacing:-.06em;background:linear-gradient(90deg,#fff,#74f8ff,#c09cff,#ff8ed8);-webkit-background-clip:text;background-clip:text;color:transparent;animation:introPulse 1.15s ease both}
-.intro-sub{font-size:11px;letter-spacing:.32em;color:#8fa1b5;margin-top:12px;text-transform:uppercase}
-.intro-ring{position:absolute;width:190px;height:190px;border:1px solid rgba(108,247,255,.3);border-radius:50%;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 50px rgba(108,247,255,.08);animation:introRing 1.25s ease both}
-@keyframes introPulse{0%{opacity:0;filter:blur(18px);transform:scale(.82)}65%{opacity:1;filter:blur(0);transform:scale(1.04)}100%{transform:scale(1)}}
-@keyframes introRing{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}70%{opacity:.8}100%{opacity:0;transform:translate(-50%,-50%) scale(1.9)}}
-.new-badge{display:inline-flex;padding:5px 9px;border-radius:999px;background:linear-gradient(90deg,rgba(108,247,255,.15),rgba(255,108,207,.14));border:1px solid rgba(108,247,255,.28);font-size:10px;font-weight:900;letter-spacing:.12em;color:#bffcff}
-.surprise-zone{border:1px solid rgba(255,255,255,.1);border-radius:28px;padding:32px;margin:34px 0;background:radial-gradient(circle at 80% 30%,rgba(255,108,207,.13),transparent 25%),radial-gradient(circle at 20% 70%,rgba(108,247,255,.1),transparent 28%),rgba(255,255,255,.025);text-align:center;overflow:hidden;position:relative}
-.surprise-zone h2{font-size:clamp(32px,5vw,58px);margin:8px 0}.surprise-result{margin:20px auto 0;max-width:500px;padding:20px;border-radius:20px;background:rgba(5,10,17,.72);border:1px solid rgba(108,247,255,.2);display:none}.surprise-result.show{display:block;animation:popResult .45s ease}
-@keyframes popResult{from{opacity:0;transform:scale(.88) rotate(-1deg)}to{opacity:1;transform:none}}
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.review-card{border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:22px;background:rgba(255,255,255,.03);transition:.25s}.review-card:hover{transform:translateY(-5px);border-color:rgba(108,247,255,.3)}.stars{letter-spacing:.12em;color:#ffe38b;font-size:18px}.review-name{font-weight:850;margin-top:14px}.verified{font-size:11px;color:#7ff8ff}
-@media(max-width:760px){.review-grid{grid-template-columns:1fr}.surprise-zone{padding:26px 18px}}
-
-
-.product-modal{position:fixed;inset:0;z-index:3000;background:rgba(2,5,10,.88);backdrop-filter:blur(16px);display:none;align-items:center;justify-content:center;padding:22px}
-.product-modal.open{display:flex}
-.product-modal-card{width:min(920px,100%);max-height:90vh;overflow:auto;border:1px solid rgba(108,247,255,.26);border-radius:28px;background:linear-gradient(145deg,#0b1018,#080c12);box-shadow:0 30px 100px rgba(0,0,0,.6);position:relative;padding:28px}
-.product-modal-close{position:absolute;right:18px;top:18px;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.15);background:rgba(255,255,255,.05);color:#fff;font-size:22px;cursor:pointer;z-index:2}
-.product-modal-close:hover{border-color:rgba(255,108,207,.55);transform:rotate(6deg)}
-.product-modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center}
-.product-modal-visual{min-height:360px;border-radius:24px;border:1px solid rgba(255,255,255,.08);display:grid;place-items:center;background:radial-gradient(circle at 50% 45%,rgba(108,247,255,.12),transparent 34%),rgba(255,255,255,.025);overflow:hidden}
-.product-modal-visual img{width:100%;height:100%;object-fit:cover}
-.product-modal-icon{font-size:110px}
-.product-modal-price{font-size:34px;font-weight:950;margin:16px 0}
-.product-modal-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
-.product-modal-info div{padding:12px;border-radius:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.07)}
-.product-card-click{cursor:pointer}
-.product-card-click:hover{transform:translateY(-6px)}
-@media(max-width:760px){.product-modal-grid{grid-template-columns:1fr}.product-modal-visual{min-height:260px}.product-modal-card{padding:22px}.product-modal-info{grid-template-columns:1fr}}
-
 </style></head>
-<body>
-<div class="intro-screen" id="introScreen"><div class="intro-core"><div class="intro-ring"></div><div class="intro-logo">FORMORA</div><div class="intro-sub">Ideas become real</div></div></div><div class="cursor-ring"></div><div class="cursor-dot"></div>
+<body><div class="cursor-ring"></div><div class="cursor-dot"></div>
 <header><div class="wrap nav">
   <a class="brand" href="index.html"><span data-brand>FORMORA</span><small data-tagline>3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR</small></a>
   <nav>
     <a href="index.html">Start</a>
-    <a href="shop.html">Shop</a><a href="bewertungen.html">Bewertungen</a><a href="highlights.html">Highlights</a><a href="so-gehts.html">So geht’s</a>
+    <a href="shop.html">Shop</a><a href="highlights.html">Highlights</a><a href="so-gehts.html">So geht’s</a>
     
     <a href="admin.html" class="admin-nav keep">⚙ Admin Login</a><button id="cartBtn" class="ghost-btn keep">Warenkorb <span id="count">0</span></button>
   </nav>
@@ -228,27 +194,6 @@ body.cursor-down .cursor-ring{width:24px;height:24px}
 <div id="products" class="products"></div>
 </div></section></main>
 
-<div class="product-modal" id="productModal" aria-hidden="true">
-  <div class="product-modal-card" role="dialog" aria-modal="true">
-    <button class="product-modal-close" id="productModalClose" type="button" aria-label="Schließen">×</button>
-    <div class="product-modal-grid">
-      <div class="product-modal-visual" id="productModalVisual"></div>
-      <div>
-        <div class="eyebrow" id="productModalCategory">FORMORA PRODUKT</div>
-        <h2 id="productModalName" style="font-size:clamp(34px,5vw,58px);margin:8px 0"></h2>
-        <p id="productModalDesc"></p>
-        <div class="product-modal-price" id="productModalPrice"></div>
-        <div class="product-modal-info">
-          <div><small>Fertigung</small><br><b>3D-Druck</b></div>
-          <div><small>Ausführung</small><br><b>FORMORA Qualität</b></div>
-        </div>
-        <button class="btn primary" id="productModalAdd" type="button">+ Warenkorb</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-
 <div id="overlay" class="overlay"></div>
 <aside id="drawer" class="drawer">
   <div style="display:flex;justify-content:space-between;align-items:center"><h3>Warenkorb</h3><button id="closeCart" class="ghost-btn">Schließen</button></div>
@@ -256,7 +201,7 @@ body.cursor-down .cursor-ring{width:24px;height:24px}
   <div style="display:flex;justify-content:space-between;font-size:20px;margin:22px 0"><b>Gesamt</b><b id="sum">0,00 €</b></div>
   <button id="order" class="btn primary" style="width:100%">Bestellanfrage senden</button><button id="clearCart" class="ghost-btn danger-lite">Warenkorb leeren</button>
 </aside>
-<footer class="footer"><div class="wrap">FORMORA · Shop</div></footer><script>
+<footer class="footer"><div class="wrap">FORMORA · Shop · <a href="impressum.html" style="color:#6cf7ff;text-decoration:underline">Impressum</a></div></footer><script>
 const DEFAULT_DATA = {"brand": "FORMORA", "tagline": "3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR", "heroTitle": "Du denkst es. Wir drucken es.", "heroText": "3D-Druck für Modellbau, Figuren, Ersatzteile, Technik, Deko, Haushalt und personalisierte Ideen.", "email": "deine-email@beispiel.de", "products": [{"id": "p1", "cat": "Modellbau", "name": "Diorama Detail Set", "price": 14.9, "desc": "Kleine Details und Zubehörteile für Modellbau-Projekte.", "image": ""}, {"id": "p2", "cat": "Modellbau", "name": "Fahrzeug Detailteil", "price": 17.9, "desc": "Detailteil für Fahrzeuge, Panzer und Modellbauprojekte.", "image": ""}, {"id": "p3", "cat": "Figuren", "name": "Fantasy Büste", "price": 28.9, "desc": "3D-gedruckte Büste zum Sammeln, Bemalen oder Verschenken.", "image": ""}, {"id": "p4", "cat": "Figuren", "name": "Miniaturen Set", "price": 19.9, "desc": "Mehrere kleine Figuren als Demo-Produkt.", "image": ""}, {"id": "p5", "cat": "Ersatzteile", "name": "Ersatzclip Set", "price": 6.9, "desc": "Praktische Ersatzclips als Beispiel für funktionalen 3D-Druck.", "image": ""}, {"id": "p6", "cat": "Technik", "name": "Universal Adapter", "price": 12.9, "desc": "Adapter, Halterungen und technische Bauteile.", "image": ""}, {"id": "p7", "cat": "Technik", "name": "Controller Dock", "price": 18.9, "desc": "Schlichter Halter für Controller und Gaming-Zubehör.", "image": ""}, {"id": "p8", "cat": "Deko", "name": "Design Vase", "price": 22.9, "desc": "Geometrische Vase mit moderner Oberflächenstruktur.", "image": ""}, {"id": "p9", "cat": "Haushalt", "name": "Kabel Organizer", "price": 8.9, "desc": "Kleine Ordnungshilfe für Arbeitsplatz und Zuhause.", "image": ""}, {"id": "p10", "cat": "Haushalt", "name": "Werkzeughalter", "price": 16.9, "desc": "3D-gedruckter Halter für Werkstatt oder Hobbyraum.", "image": ""}, {"id": "p11", "cat": "Personalisiert", "name": "Namensschild Custom", "price": 13.9, "desc": "Personalisiertes Schild mit Wunschname oder kurzem Text.", "image": ""}, {"id": "p12", "cat": "Personalisiert", "name": "Logo Schlüsselanhänger", "price": 9.9, "desc": "Schlüsselanhänger mit individuellem Namen oder Logo.", "image": ""}, {"id": "p13", "cat": "Gaming", "name": "Headset Stand Pro", "price": 21.9, "desc": "Futuristischer Stand für Headsets mit cleanem FORMORA Look.", "image": ""}, {"id": "p14", "cat": "Gaming", "name": "Desk Token Set", "price": 11.9, "desc": "Kleine 3D-Objekte und Marker für Gaming- und Desk-Setups.", "image": ""}, {"id": "p15", "cat": "Geschenke", "name": "Message Cube", "price": 16.9, "desc": "Personalisierbarer Würfel mit Name, Datum oder kurzer Botschaft.", "image": ""}, {"id": "p16", "cat": "Geschenke", "name": "Mini Memory Plaque", "price": 18.9, "desc": "Kleine personalisierte Erinnerungsplatte für besondere Momente.", "image": ""}]};
 function loadData(){
   try{
@@ -446,80 +391,4 @@ document.addEventListener("DOMContentLoaded",()=>{
   }
 });
 </script>
-<script>
-document.addEventListener("DOMContentLoaded",()=>{
- const intro=document.getElementById("introScreen");
- if(!intro)return;
- const seen=sessionStorage.getItem("formoraIntroSeen");
- if(seen){intro.remove();return}
- sessionStorage.setItem("formoraIntroSeen","1");
- setTimeout(()=>intro.classList.add("hide"),1250);
- setTimeout(()=>intro.remove(),2050);
-});
-</script>
-
-<script>
-document.addEventListener("DOMContentLoaded",()=>{
- const modal=document.getElementById("productModal");
- if(!modal)return;
- const closeBtn=document.getElementById("productModalClose");
- const nameEl=document.getElementById("productModalName");
- const catEl=document.getElementById("productModalCategory");
- const descEl=document.getElementById("productModalDesc");
- const priceEl=document.getElementById("productModalPrice");
- const visualEl=document.getElementById("productModalVisual");
- const addBtn=document.getElementById("productModalAdd");
- let activeProduct=null;
-
- function allProducts(){
-   try{
-     if(typeof loadData==="function"){
-       const d=loadData();
-       if(d&&Array.isArray(d.products))return d.products;
-     }
-   }catch(e){}
-   return (typeof DEFAULT_DATA!=="undefined"&&DEFAULT_DATA.products)||[];
- }
- function iconFor(cat){
-   const icons={"Modellbau":"▰","Figuren":"♟","Ersatzteile":"⚙","Technik":"⌘","Deko":"◇","Haushalt":"⌂","Personalisiert":"Aa","Gaming":"🎧","Geschenke":"✦"};
-   return icons[cat]||"◈";
- }
- function openProduct(p){
-   activeProduct=p;
-   nameEl.textContent=p.name||"Produkt";
-   catEl.textContent=(p.cat||"FORMORA")+" // PRODUKT";
-   descEl.textContent=p.desc||"Individuell gefertigtes FORMORA Produkt.";
-   priceEl.textContent=(Number(p.price)||0).toFixed(2).replace(".",",")+" €";
-   visualEl.innerHTML=p.image?`<img src="${p.image}" alt="">`:`<div class="product-modal-icon">${iconFor(p.cat)}</div>`;
-   modal.classList.add("open");
-   modal.setAttribute("aria-hidden","false");
-   document.body.style.overflow="hidden";
- }
- function closeProduct(){
-   modal.classList.remove("open");
-   modal.setAttribute("aria-hidden","true");
-   document.body.style.overflow="";
- }
- closeBtn.addEventListener("click",closeProduct);
- modal.addEventListener("click",e=>{if(e.target===modal)closeProduct()});
- document.addEventListener("keydown",e=>{if(e.key==="Escape")closeProduct()});
- addBtn.addEventListener("click",()=>{
-   if(!activeProduct)return;
-   if(typeof addToCart==="function") addToCart(activeProduct.id);
- });
-
- document.addEventListener("click",e=>{
-   const add=e.target.closest("[data-add],[data-product-id].add,[data-action='add']");
-   if(add)return;
-   const card=e.target.closest("[data-product-id], article.card, .product-card");
-   if(!card)return;
-   const id=card.dataset.productId || card.getAttribute("data-id");
-   if(!id)return;
-   const p=allProducts().find(x=>String(x.id)===String(id));
-   if(p)openProduct(p);
- });
- window.openProductModal=openProduct;
-});
-</script>
-
 </body></html>
