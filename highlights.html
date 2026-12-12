@@ -238,7 +238,7 @@ body:has(.drawer.open) .adminLink{display:none}
 .drawer{height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #filters{display:flex;flex-wrap:wrap}#filters .holo-cat{min-height:40px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:980px){header .brand{display:block;width:calc(100% - 155px)}header nav{width:100%;max-width:none;display:flex;gap:4px;flex-wrap:wrap}header nav a:not(.keep),header #myOrders{display:flex;align-items:center;min-height:36px;font-size:13px;padding:2px 3px}input,textarea,select{font-size:16px!important}.hero-grid{gap:22px}.adminLink{font-size:13px;padding:10px 14px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
+@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
 @media(max-height:520px){header{position:relative!important}.adminLink{padding:8px 12px}}
 </style><style>body{background:#f8f6f0;color:#192f2a;--cyan:#18614d;--muted:#50625c;--line:#d5ded6;--txt:#182d27}
 body>header{background:#fffef9;box-shadow:none;border-bottom:1px solid #daded6}
@@ -304,14 +304,14 @@ document.addEventListener('DOMContentLoaded',()=>{
 })
 </script>
 </head>
-<body><div class="cursor-ring"></div><div class="cursor-dot"></div>
+<body id="start"><div class="cursor-ring"></div><div class="cursor-dot"></div>
 <header><div class="wrap nav">
   <a class="brand" href="index.html"><span data-brand>FORMORA</span><small data-tagline>3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR</small></a>
   <nav>
     <a href="index.html">Start</a>
     <a href="shop.html">Shop</a><a class="current" href="highlights.html">Highlights</a><a href="so-gehts.html">So geht’s</a>
     
-    <a href="https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/#bewertungen">Bewertungen</a><button id="myOrders"><span>Meine </span>Bestellungen</button><button id="cartBtn" class="ghost-btn keep">Warenkorb <span id="count">0</span></button>
+    <a href="impressum.html">Impressum</a><button id="cartBtn" class="ghost-btn keep">Warenkorb <span id="count">0</span></button>
   </nav>
 </div></header>
 
@@ -337,7 +337,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div style="display:flex;justify-content:space-between;align-items:center"><h3>Warenkorb</h3><button id="closeCart" class="ghost-btn">Schließen</button></div>
   <div style="font-size:12px;color:#95a6b8;margin:0 0 12px">✓ Warenkorb bleibt auf diesem Gerät gespeichert</div><div id="items"></div>
   <div style="display:flex;justify-content:space-between;font-size:20px;margin:22px 0"><b>Gesamt</b><b id="sum">0,00 €</b></div>
-  <button id="order" class="btn primary" style="width:100%">Weiter zum privaten Shop ↗</button>
+  <button id="order" class="btn primary" style="width:100%">Auswahl herunterladen</button>
 </aside>
 
 
@@ -347,7 +347,7 @@ document.addEventListener('DOMContentLoaded',()=>{
     <div><div class="eyebrow">FORMORA EXPERIENCE</div><h2>Von der Idee zum echten Teil.</h2><p>Ein moderner 3D-Druck-Service für Einzelstücke, Kleinserien und besondere Projekte.</p></div>
   </div>
   <div class="feature-strip">
-    <div class="feature-pill reveal"><strong>⚡ Schnell</strong><span>Direkte Anfrage ohne komplizierte Schritte.</span></div>
+    <div class="feature-pill reveal"><strong>⚡ Schnell</strong><span>Auswahl als Liste herunterladen.</span></div>
     <div class="feature-pill reveal"><strong>🧪 Materialwahl</strong><span>PLA, PETG, TPU und weitere Optionen.</span></div>
     <div class="feature-pill reveal"><strong>✦ Individuell</strong><span>Personalisierte Teile und Sonderanfertigungen.</span></div>
     <div class="feature-pill reveal"><strong>📐 Präzise</strong><span>Für Deko, Technik, Modellbau und Ersatzteile.</span></div>
@@ -367,8 +367,8 @@ document.addEventListener('DOMContentLoaded',()=>{
       <div class="eyebrow">SO FUNKTIONIERT'S</div>
       <div class="process">
         <div class="process-step"><b>01</b><div><b>Idee auswählen</b><p>Produkt aus dem Shop oder eigenes Projekt.</p></div></div>
-        <div class="process-step"><b>02</b><div><b>Konfigurieren</b><p>Material, Farbe, Größe und Menge festlegen.</p></div></div>
-        <div class="process-step"><b>03</b><div><b>Anfrage senden</b><p>Zusammenfassung prüfen und Anfrage abschicken.</p></div></div>
+        <div class="process-step"><b>02</b><div><b>Konfigurieren</b><p>Menge im Warenkorb festlegen.</p></div></div>
+        <div class="process-step"><b>03</b><div><b>Auswahl speichern</b><p>Zusammenfassung prüfen und als Liste herunterladen.</p></div></div>
       </div>
     </div>
   </div>
@@ -549,10 +549,11 @@ document.addEventListener("DOMContentLoaded",()=>{
   restoreCart();
 });
 </script><script>
- document.getElementById('myOrders').onclick=()=>location.href='https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/shop.html#bestellungen'
  window.checkout=()=>{
  if(!cart.length)return alert('Dein Warenkorb ist leer.')
- const rows=cart.map(p=>[p.id,p.qty])
- if(confirm('Für die Anfrage wechselst du zum privaten FORMORA-Shop. Dort bitte anmelden und die Auswahl bestätigen. Der Warenkorb auf GitHub bleibt separat gespeichert.'))location.href='https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/shop.html#auswahl='+encodeURIComponent(JSON.stringify(rows))
+ const text=['FORMORA – Meine Auswahl','',...cart.map(p=>p.qty+' × '+p.name+' · '+money(p.qty*p.price)),'','Gesamt: '+money(cart.reduce((s,p)=>s+p.qty*p.price,0)),'','Diese Liste wurde auf deinem Gerät erstellt. Es wurde keine Bestellung abgeschickt.'].join('\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+ link.download='FORMORA-Auswahl.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
  }
- </script><a class="adminLink" href="https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/admin.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3M12 14v4"/></svg>Admin-Login</a></body></html>
+ </script></body></html>

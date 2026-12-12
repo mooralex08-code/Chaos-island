@@ -41,10 +41,10 @@ body:has(.drawer.open) .adminLink{display:none}
 .drawer{height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #filters{display:flex;flex-wrap:wrap}#filters .holo-cat{min-height:40px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:980px){header .brand{display:block;width:calc(100% - 155px)}header nav{width:100%;max-width:none;display:flex;gap:4px;flex-wrap:wrap}header nav a:not(.keep),header #myOrders{display:flex;align-items:center;min-height:36px;font-size:13px;padding:2px 3px}input,textarea,select{font-size:16px!important}.hero-grid{gap:22px}.adminLink{font-size:13px;padding:10px 14px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
+@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
 @media(max-height:520px){header{position:relative!important}.adminLink{padding:8px 12px}}
 </style></head>
-<body>
+<body id="start">
   <header><div class="wrap"><a href="index.html">← Zur FORMORA-Startseite</a></div></header>
   <main class="wrap">
     <h1>Impressum</h1>
@@ -69,5 +69,5 @@ body:has(.drawer.open) .adminLink{display:none}
       <!-- Soweit zutreffend Register, Registernummer, USt-IdNr. und W-IdNr. ergänzen. -->
     </div>
   </main>
-<a class="adminLink" href="https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/admin.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3M12 14v4"/></svg>Admin-Login</a></body>
+</body>
 </html>

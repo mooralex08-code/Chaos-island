@@ -1,118 +1,503 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORMORA · Verwaltung</title><style>
-*{box-sizing:border-box}body{margin:0;color:#f5faf7;background:#101415;font:16px/1.5 system-ui;--mint:#aff5ce;color-scheme:dark}main,header{width:min(1060px,93%);margin:auto}header,.row,.tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #33413c;justify-content:space-between}header b{letter-spacing:.15em}button,input,textarea,select,.btn{font:inherit;border:1px solid #40504d;color:inherit;border-radius:11px;background:#1a2221;padding:11px 15px;min-height:46px;max-width:100%}button,.btn{cursor:pointer;text-decoration:none;font-weight:600}button:hover,.btn:hover{border-color:var(--mint)}.primary{background:var(--mint);color:#0d2820}button:disabled{opacity:.55}input,textarea{width:100%;margin-top:5px;background:#101415}label,small,p{color:#bdcbc5}h1{font-size:clamp(28px,5vw,44px);letter-spacing:-.04em;margin:28px 0 15px}h2{margin:0 0 14px}.tools{margin:18px 0}.tools input{flex:1;min-width:180px;margin:0}#list{border:1px solid #35443e;border-radius:18px;background:#171e1d;overflow:hidden}.entry{display:grid;align-items:center;grid-template-columns:66px 1fr auto auto;gap:16px;padding:14px;border-bottom:1px solid #32403b}.entry img,.blank{width:66px;height:66px;object-fit:cover;border-radius:12px;background:#263a32}.blank{display:grid;place-items:center;color:var(--mint);font-size:24px}.entry div{overflow-wrap:anywhere;min-width:0}.entry small{display:block}.entry strong{white-space:nowrap}dialog,details{background:#192120;border:1px solid #394641;border-radius:18px;padding:22px}details{margin:20px 0}summary{cursor:pointer;font-size:18px;font-weight:bold}dialog{color:inherit;width:min(560px,96vw);max-height:92dvh;overflow:auto}dialog::backdrop{background:#000b}form{display:grid;gap:14px;margin-top:16px}.split{display:grid;grid-template-columns:1fr 1fr;gap:12px}#preview{width:110px;height:100px;object-fit:contain;background:#101415;border-radius:12px}.danger{color:#ffb6a9}.actions{position:sticky;bottom:-22px;background:#192120;padding:12px 0;justify-content:flex-end}.feedback{color:var(--mint);overflow-wrap:anywhere}#notice:not(:empty){position:sticky;top:8px;z-index:2;background:#203d31;border-radius:12px;padding:12px}main{padding-bottom:80px}
-@media(max-width:650px){.entry{grid-template-columns:54px 1fr auto;gap:8px;padding:12px}.entry img,.blank{width:54px;height:54px;grid-row:span 2}.entry strong{grid-column:2;grid-row:2}.entry button{grid-column:3;grid-row:1/3;font-size:14px;padding:9px}.tools input{flex-basis:100%}.split{grid-template-columns:1fr}dialog,details{padding:15px}.actions{bottom:-15px}.row{gap:7px}.actions button{flex:1;padding:9px;font-size:14px}header b{width:100%}}
-</style></head><body>
-<header><b>FORMORA / ADMIN</b><div class="row"><a class="btn" href="/shop.html">Zum Shop</a><a href="/signout-with-chatgpt?return_to=/" target="_top" class="btn">Abmelden</a></div></header>
-<main><h1>Shop verwalten</h1>
-<div class="row"><button id="manageOrders">Aufträge verwalten</button><button onclick="document.querySelector('details').open=true;document.querySelector('details').scrollIntoView()">Shop-Einstellungen</button></div>
-<p id="notice" role="status" class="feedback"></p>
-<div class="tools"><h2 style="margin:0">Produkte <small id="amount"></small></h2><input id="find" type="search" aria-label="Produkte durchsuchen" placeholder="Name oder Kategorie"><button class="primary" id="create">+ Produkt hinzufügen</button></div>
-<div id="list"></div>
-<details><summary>Shop-Einstellungen</summary><form id="settings">
-<label>Shopname<input name="brand" maxlength="48" required></label>
-<label>Unterzeile<input name="tagline" maxlength="100"></label>
-<label>Überschrift der Startseite<input name="heroTitle" maxlength="160" required></label>
-<label>Beschreibung<textarea name="heroText" maxlength="900" rows="4"></textarea></label>
-<label>Kontakt-E-Mail<input name="email" type="email" maxlength="254"></label>
-<button class="primary">Einstellungen speichern</button></form></details>
-<details><summary>Datensicherung</summary><p>Produkte, Bilder und Shop-Einstellungen als JSON sichern oder aus einer Sicherung laden.</p><button id="backup">Backup herunterladen</button><label> Sicherung auswählen<input type="file" id="restore" accept=".json"></label></details>
-</main>
-<dialog id="edit" aria-labelledby="heading"><h2 id="heading"></h2><form id="editor">
-<label>Produktname<input name="name" maxlength="150" required></label>
-<div class="split"><label>Preis in €<input name="price" type="text" inputmode="decimal" placeholder="19,90" required></label><label>Kategorie<input name="cat" list="categories" maxlength="50" required></label></div><datalist id="categories"></datalist>
-<label>Beschreibung<textarea rows="3" maxlength="900" name="desc"></textarea></label>
-<label>Produktbild auswählen<input type="file" accept="image/*" id="file"></label><div class="row" id="photoBox"><img id="preview" alt="Bildvorschau"><button type="button" id="removePhoto">Bild entfernen</button></div>
-<div class="feedback" role="status" id="error"></div>
-<div class="row actions"><button type="button" id="delete" class="danger">Löschen</button><button type="button" id="cancel">Abbrechen</button><button class="primary" id="save">Speichern</button></div>
-</form></dialog>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FORMORA — 3D Manufaktur</title><style>
+:root{
+  --bg:#05070b;--panel:#0a0f18;--panel2:#0e1522;--txt:#f5f7fb;--muted:#8e99ab;
+  --cyan:#6cf7ff;--violet:#ad7cff;--pink:#ff6ccf;--line:rgba(255,255,255,.10);
+}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{
+  margin:0;background:
+  radial-gradient(circle at 15% 10%,rgba(108,247,255,.08),transparent 30%),
+  radial-gradient(circle at 85% 20%,rgba(173,124,255,.08),transparent 32%),
+  #05070b;color:var(--txt);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  overflow-x:hidden
+}
+body:before{
+  content:"";position:fixed;inset:0;pointer-events:none;z-index:-2;
+  background-image:linear-gradient(rgba(255,255,255,.025) 1px,transparent 1px),
+  linear-gradient(90deg,rgba(255,255,255,.025) 1px,transparent 1px);
+  background-size:42px 42px;mask-image:linear-gradient(to bottom,rgba(0,0,0,.7),transparent 85%);
+}
+a{color:inherit;text-decoration:none}button,input,select,textarea{font:inherit}
+.wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+header{
+  position:sticky;top:0;z-index:50;background:rgba(5,7,11,.72);backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line)
+}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-weight:900;letter-spacing:.22em;font-size:18px}.brand small{display:block;font-size:9px;letter-spacing:.12em;color:var(--muted);margin-top:4px}
+nav{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+nav a,.ghost-btn,.btn{
+  border:1px solid var(--line);border-radius:999px;padding:10px 14px;background:rgba(255,255,255,.035);
+  color:#dce4ef;cursor:pointer;transition:.25s ease
+}
+nav a:hover,.ghost-btn:hover,.btn:hover{transform:translateY(-2px);border-color:rgba(108,247,255,.5);box-shadow:0 8px 30px rgba(108,247,255,.08)}
+.btn.primary{background:linear-gradient(90deg,var(--cyan),#95dfff);color:#071014;border:none;font-weight:800}
+.hero{min-height:calc(100vh - 74px);display:grid;align-items:center;padding:80px 0}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:38px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}
+h1{font-size:clamp(48px,7vw,92px);line-height:.93;margin:15px 0 20px;letter-spacing:-.055em}
+h2{font-size:clamp(32px,4.6vw,58px);margin:0 0 12px;letter-spacing:-.04em}
+p{color:#aab4c4;line-height:1.7}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.visual{
+  min-height:480px;border:1px solid var(--line);border-radius:34px;position:relative;overflow:hidden;
+  background:linear-gradient(145deg,rgba(108,247,255,.07),rgba(173,124,255,.05) 55%,rgba(255,108,207,.05));
+  box-shadow:0 30px 90px rgba(0,0,0,.45)
+}
+.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;filter:blur(4px);animation:float 7s ease-in-out infinite}
+.visual:before{width:280px;height:280px;background:radial-gradient(circle,var(--cyan),transparent 65%);opacity:.15;left:-60px;top:20px}
+.visual:after{width:330px;height:330px;background:radial-gradient(circle,var(--violet),transparent 65%);opacity:.16;right:-80px;bottom:-50px;animation-delay:-3s}
+.print-object{
+  position:absolute;inset:70px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.1);border-radius:30px;
+  transform:rotate(-4deg);background:rgba(0,0,0,.22);backdrop-filter:blur(10px)
+}
+.print-object span{font-size:120px;filter:drop-shadow(0 20px 30px rgba(0,0,0,.45))}
+@keyframes float{50%{transform:translateY(28px) scale(1.06)}}
+section{padding:86px 0}.sectionhead{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:28px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card,.product{
+  border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.025));
+  border-radius:22px;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease
+}
+.card:hover,.product:hover{transform:translateY(-6px);border-color:rgba(108,247,255,.35);box-shadow:0 20px 55px rgba(0,0,0,.28)}
+.card{padding:22px}.card b{font-size:20px}.card .icon{font-size:36px;margin-bottom:14px}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pic{height:210px;background:linear-gradient(145deg,#111826,#0a0f18);display:grid;place-items:center;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover}.pic .fallback{font-size:72px}
+.info{padding:18px}.info h3{margin:0 0 8px}.info p{font-size:14px;min-height:48px}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px}.price{font-size:20px;font-weight:800}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}.filter{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#dce4ef;border-radius:999px;padding:10px 13px;cursor:pointer}.filter.active{border-color:var(--cyan);color:var(--cyan)}
+.search{width:100%;min-height:48px;border-radius:14px;border:1px solid var(--line);background:#0b111c;color:#fff;padding:0 14px;margin:8px 0 20px}
+.drawer{
+  position:fixed;right:0;top:0;height:100%;width:min(420px,100%);background:#080d15;z-index:90;
+  transform:translateX(105%);transition:.3s ease;border-left:1px solid var(--line);padding:22px;overflow:auto
+}
+.drawer.open{transform:none}.overlay{position:fixed;inset:0;background:rgba(0,0,0,.62);opacity:0;pointer-events:none;z-index:80;transition:.25s}.overlay.show{opacity:1;pointer-events:auto}
+.cartrow{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cart-controls{display:flex;gap:5px;justify-content:flex-end;margin-top:7px}.cart-controls button{width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:#0d1420;color:#fff}
+.footer{padding:34px 0 60px;border-top:1px solid var(--line);color:var(--muted)}
+.magic-line{height:1px;background:linear-gradient(90deg,transparent,var(--cyan),var(--violet),var(--pink),transparent);opacity:.6}
+.reveal{opacity:0;transform:translateY(18px);transition:.7s ease}.reveal.show{opacity:1;transform:none}
+.cursor-ring,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;z-index:9999;mix-blend-mode:screen}
+.cursor-ring{width:34px;height:34px;border:1px solid rgba(108,247,255,.8);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 18px rgba(108,247,255,.25);transition:width .18s,height .18s,border-color .18s}
+.cursor-dot{width:6px;height:6px;background:var(--cyan);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 14px var(--cyan)}
+body.cursor-hover .cursor-ring{width:52px;height:52px;border-color:var(--pink)}
+body.cursor-down .cursor-ring{width:24px;height:24px}
+.admin-shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.admin-side{border-right:1px solid var(--line);padding:24px;position:sticky;top:0;height:100vh;background:#080d15}
+.admin-main{padding:32px}.admin-panel{border:1px solid var(--line);border-radius:20px;padding:20px;background:#0a101a;margin-bottom:20px}
+.admin-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.admin-field{display:flex;flex-direction:column;gap:7px}.admin-field.full{grid-column:1/-1}
+.admin-field input,.admin-field textarea,.admin-field select{background:#0b111c;border:1px solid var(--line);border-radius:12px;color:#fff;padding:11px}
+.admin-product{display:grid;grid-template-columns:1fr 140px 150px auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:12px 0}
+.login{min-height:100vh;display:grid;place-items:center;padding:30px}.login-box{width:min(430px,100%);border:1px solid var(--line);border-radius:24px;padding:24px;background:#0a101a}
+@media (pointer:coarse){.cursor-ring,.cursor-dot{display:none!important}}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr}.visual{min-height:360px}.grid,.products{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-shell{grid-template-columns:1fr}.admin-side{height:auto;position:relative;border-right:0;border-bottom:1px solid var(--line)}}
+@media(max-width:620px){nav{gap:5px;justify-content:flex-end}nav a:not(.keep){display:inline-flex;padding:8px 9px;font-size:12px}.grid,.products{grid-template-columns:1fr}.hero{padding:50px 0}.visual{min-height:300px}.print-object{inset:45px}.admin-grid{grid-template-columns:1fr}.admin-field.full{grid-column:auto}.admin-product{grid-template-columns:1fr}.nav{height:auto;padding:14px 0}}
+
+.new-badge{
+  display:inline-flex;align-items:center;gap:7px;padding:8px 12px;border-radius:999px;
+  border:1px solid rgba(108,247,255,.32);background:rgba(108,247,255,.08);
+  color:#9ffbff;font-size:12px;font-weight:800;letter-spacing:.08em;margin-bottom:18px
+}
+.quick-launch{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px
+}
+.launch-card{
+  display:block;padding:20px;border:1px solid rgba(255,255,255,.12);border-radius:20px;
+  background:linear-gradient(145deg,rgba(108,247,255,.07),rgba(173,124,255,.05));
+  transition:.25s ease
+}
+.launch-card:hover{transform:translateY(-5px);border-color:rgba(108,247,255,.45)}
+.launch-card .launch-icon{font-size:34px;margin-bottom:10px}
+.launch-card b{display:block;font-size:19px;margin-bottom:5px}
+.launch-card small{color:#9ba7b8;line-height:1.5}
+.admin-nav{border-color:rgba(255,108,207,.35)!important;color:#ff9cdb!important}
+@media(max-width:700px){.quick-launch{grid-template-columns:1fr}.nav{align-items:flex-start}.brand{min-width:120px}nav{max-width:65%}}
+
+
+.admin-nav{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  border:1px solid rgba(255,108,207,.5)!important;
+  color:#ffb4e5!important;
+  background:rgba(255,108,207,.08)!important;
+  box-shadow:0 0 20px rgba(255,108,207,.08);
+  font-weight:800
+}
+.admin-nav:hover{
+  border-color:#ff6ccf!important;
+  box-shadow:0 0 26px rgba(255,108,207,.2)
+}
+@media(max-width:620px){
+  .admin-nav{display:inline-flex!important;padding:8px 10px!important;font-size:12px!important}
+}
+
+
+.feature-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:34px}
+.feature-pill{padding:16px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(255,255,255,.035);backdrop-filter:blur(10px)}
+.feature-pill strong{display:block;margin-bottom:5px}.feature-pill span{font-size:13px;color:#929dad}
+.showcase{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:22px}
+.showcase-main,.showcase-side{border:1px solid rgba(255,255,255,.1);border-radius:28px;overflow:hidden;position:relative;background:linear-gradient(145deg,rgba(108,247,255,.06),rgba(173,124,255,.045))}
+.showcase-main{min-height:380px;padding:34px;display:flex;flex-direction:column;justify-content:flex-end}
+.showcase-side{min-height:380px;padding:28px}
+.glow-shape{position:absolute;width:260px;height:260px;border-radius:42% 58% 63% 37%;background:linear-gradient(135deg,rgba(108,247,255,.32),rgba(173,124,255,.24),rgba(255,108,207,.2));filter:blur(2px);right:-40px;top:-55px;animation:morph 8s ease-in-out infinite}
+@keyframes morph{50%{transform:rotate(35deg) scale(1.12);border-radius:62% 38% 43% 57%}}
+.process{display:grid;gap:14px;margin-top:22px}.process-step{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:start;padding:14px;border-bottom:1px solid rgba(255,255,255,.08)}
+.process-step b:first-child{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(108,247,255,.08);color:#6cf7ff}
+@media(max-width:800px){.feature-strip{grid-template-columns:repeat(2,1fr)}.showcase{grid-template-columns:1fr}.showcase-main,.showcase-side{min-height:320px}}
+@media(max-width:480px){.feature-strip{grid-template-columns:1fr}}
+
+
+.cart-toast{position:fixed;right:20px;bottom:20px;z-index:120;padding:14px 18px;border-radius:15px;background:#0d1720;border:1px solid rgba(108,247,255,.35);box-shadow:0 18px 55px rgba(0,0,0,.4);color:#dffcff;transform:translateY(30px);opacity:0;pointer-events:none;transition:.25s}
+.cart-toast.show{transform:none;opacity:1}
+.hero-trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:#9ca8b8;font-size:13px}
+.hero-trust span{display:flex;align-items:center;gap:6px}
+.hero-highlight{background:linear-gradient(90deg,#fff,#9ffaff 45%,#c9a7ff 75%,#ffb2e4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.inspiration-grid{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:230px 230px;gap:16px}
+.inspire{border:1px solid rgba(255,255,255,.1);border-radius:25px;position:relative;overflow:hidden;padding:24px;background:#0a1018;display:flex;align-items:flex-end;transition:.3s}
+.inspire:hover{transform:translateY(-5px);border-color:rgba(108,247,255,.35)}
+.inspire.big{grid-row:1/3}
+.inspire:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 20%,rgba(108,247,255,.18),transparent 38%),radial-gradient(circle at 20% 90%,rgba(173,124,255,.13),transparent 38%)}
+.inspire:nth-child(2):before{background:radial-gradient(circle at 60% 20%,rgba(255,108,207,.18),transparent 40%)}
+.inspire:nth-child(3):before{background:radial-gradient(circle at 60% 30%,rgba(173,124,255,.2),transparent 40%)}
+.inspire:nth-child(4):before{background:radial-gradient(circle at 50% 20%,rgba(108,247,255,.16),transparent 40%)}
+.inspire-content{position:relative;z-index:2}.inspire-icon{font-size:56px;position:absolute;right:24px;top:24px;filter:drop-shadow(0 16px 25px rgba(0,0,0,.4))}
+.inspire.big .inspire-icon{font-size:110px;right:35px;top:45px}
+.cta-wow{position:relative;overflow:hidden;border:1px solid rgba(108,247,255,.22);border-radius:30px;padding:46px;background:linear-gradient(120deg,rgba(108,247,255,.08),rgba(173,124,255,.08),rgba(255,108,207,.06));text-align:center}
+.cta-wow:before{content:"";position:absolute;width:340px;height:340px;border-radius:50%;background:rgba(108,247,255,.08);filter:blur(20px);left:-120px;top:-160px}
+.cta-wow>*{position:relative;z-index:2}
+@media(max-width:800px){.inspiration-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}.inspire.big{grid-row:auto;grid-column:1/-1;min-height:320px}.inspire{min-height:210px}}
+@media(max-width:520px){.inspiration-grid{grid-template-columns:1fr}.inspire.big{grid-column:auto}.inspire{min-height:220px}.cta-wow{padding:30px 20px}.cart-toast{left:14px;right:14px;bottom:14px}}
+
+
+@media (pointer:fine){
+  html,body,a,button,input,select,textarea,.product,.card,.inspire,.ghost-btn,.btn{cursor:none!important}
+}
+
+</style><style>:root{--cyan:#aff5ce;--muted:#aab4be}
+body{background:#101415;color:#f6f7f3}body:before,.cursor-ring,.cursor-dot,.category-wow-head,.shop-intro-orbit,.holo-title,.holo-scan,.magic-line{display:none!important}
+html,body,body *{cursor:auto!important}body a,body button,body button *,body a *{cursor:pointer!important}
+header{background:#101415f7}.nav{height:82px}.brand{letter-spacing:.13em;font-size:21px}.brand small{font-size:8px}nav{gap:6px;max-width:none}nav a,nav a:not(.keep){background:none;border:none;padding:10px;font-size:14px;color:#d9dedb}nav a:hover,nav a.current{color:var(--cyan);box-shadow:none}
+#cartBtn,.btn.primary{background:#aff5ce;color:#0b241c;border:0;border-radius:10px;font-weight:700;padding:14px 20px;box-shadow:none}#count{margin-left:6px}
+.hero{min-height:0;padding:48px 0;background:linear-gradient(115deg,#151b1b,#101415)}.hero-grid{grid-template-columns:1fr 1fr;gap:5%}
+h1,#heroTitle{font-size:clamp(48px,5.6vw,82px);letter-spacing:-.055em;line-height:1.02;margin:22px 0;color:#fafaf5}
+h2{font-size:clamp(30px,3vw,46px);letter-spacing:-.04em}
+#heroText{font-size:18px;line-height:1.65;color:#bcc6c2}.eyebrow{color:var(--cyan);letter-spacing:.16em;text-transform:uppercase}
+.studio{display:block;position:relative;overflow:hidden;border-radius:24px;background:radial-gradient(ellipse at 32% 26%,#ede8da,#aea99a 90%)}.studio canvas{width:100%;display:block}.studio b{position:absolute;bottom:16px;left:16px;background:#101415e8;padding:12px 16px;border-radius:10px;font-size:14px}
+section{padding:48px 0}.reviews{display:grid;grid-template-columns:1.2fr 1fr;gap:6%;align-items:start}#bewertungen{scroll-margin-top:120px;border-top:1px solid var(--line)}
+#review,.card,.product,.feature-pill{background:#1a2021;border:1px solid #ffffff19;border-radius:18px;box-shadow:none}
+#review{padding:26px}#review label{display:block;margin-top:16px;font-size:14px}#review input,#review textarea,.search{width:100%;background:#101415;border:1px solid #465252;border-radius:9px;padding:13px;color:white;margin-top:7px}#review p{font-size:14px;color:#c0cbcb}#stars button{font-size:34px;background:none;border:none;padding:4px}#entries article{padding:18px 0;border-top:1px solid #ffffff22;overflow-wrap:anywhere}#entries strong{color:#ffc565;letter-spacing:3px}#entries p{white-space:pre-wrap}[hidden]{display:none!important}
+.holo-shell{background:none;border:0;padding:0;box-shadow:none}.holo-track{display:flex;flex-wrap:wrap;gap:8px;overflow:visible;padding:14px 0}.holo-cat{min-width:0;width:auto;height:auto;min-height:0;padding:10px 14px;display:flex;gap:7px;border-radius:10px;align-items:center}.hc-icon,.hc-count{display:none}.hc-name{margin:0;font-size:14px}.holo-cat.active{background:#aff5ce;color:#10271e;box-shadow:none}.holo-cat.active .hc-name{color:#10271e}
+@media(max-width:980px){header .nav{display:block;height:auto;padding:14px 0}nav{max-width:none;flex-wrap:nowrap;justify-content:space-between;margin-top:14px;gap:0}nav a:not(.keep){padding:6px 0;font-size:clamp(10px,2.85vw,14px)}#cartBtn{position:absolute;right:16px;top:14px;padding:10px;font-size:13px}.brand small{max-width:175px}.hero-grid,.reviews{grid-template-columns:1fr;gap:28px}.hero{padding:32px 0}.studio{max-width:560px}#heroText{font-size:16px}section{padding:32px 0}}
+.holo-cat .hc-icon,.holo-cat .hc-count{display:none}.holo-cat .hc-name{font-weight:600}.holo-track{mask-image:none;-webkit-mask-image:none}
+</style><style>#orderWindow{width:min(540px,95vw);max-height:86dvh;overflow:auto;background:#151d1d;color:white;border:1px solid #495654;border-radius:20px;padding:24px;overflow-wrap:anywhere}
+#orderWindow::backdrop{background:#020807bf;backdrop-filter:blur(5px)}
+.otop{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;gap:12px}
+#orderWindow h2{font-size:clamp(22px,4vw,30px);margin:0}
+#orderWindow h3{margin:10px 0;color:#aff5ce}
+#orderWindow p{font-size:15px;line-height:1.55;color:#d0d9d7;margin:12px 0}
+#orderWindow article{border-top:1px solid #455452;padding:20px 0;margin-top:12px}
+#orderWindow progress{display:block;width:100%;accent-color:#aff5ce;height:10px;margin-bottom:10px}
+#orderWindow select{width:100%;padding:12px;border-radius:9px;color:white;background:#223131;margin:16px 0}
+#orderWindow .primary,#manageOrders{display:block;margin:10px 0}
+#myOrders{background:none;border:0;color:#d9dedb;font-size:14px;padding:8px;white-space:nowrap;cursor:pointer}
+#myOrders:hover{color:#aff5ce}
+@media(min-width:981px) and (max-width:1120px){nav{gap:0}nav a:not(.keep),#myOrders{font-size:12px;padding:6px}}
+@media(max-width:980px){#myOrders{font-size:clamp(10px,2.7vw,14px);padding:5px 0}#myOrders span{display:none}nav a:not(.keep){font-size:clamp(10px,2.7vw,14px)}}
+html{scroll-behavior:auto!important;overflow-anchor:none}
+#filters .holo-cat,#products .product,#products{animation:none!important;transition:none!important;transform:none!important;opacity:1!important}
+#filters .holo-cat:after{display:none}
+#filters{scroll-behavior:auto;scroll-snap-type:none;gap:6px;padding:8px 0}
+#filters .holo-cat{padding:9px 12px}
+#holoShell{margin:10px 0}
+main:has(#products) section{padding-top:18px}
+main:has(#products) .sectionhead{margin:0 0 8px}
+main:has(#products) .sectionhead p,main:has(#products) .eyebrow{display:none}
+@media(max-width:700px){#filters .holo-cat{padding:7px 9px}#filters .hc-name{font-size:12px}#products .pic{height:150px}}
+</style><style>.adminLink{position:fixed;z-index:60;right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:7px;border:1px solid #53655f;border-radius:24px;padding:11px 16px;font:600 14px system-ui;color:#dcf7ed!important;background:#182321;box-shadow:0 4px 20px #0004;text-decoration:none}
+.adminLink:hover{border-color:#aff5ce}.footer{padding-bottom:85px!important}
+body:has(.drawer.open) .adminLink{display:none}
+.product,.info,.hero-grid>*,.cartrow>*,.brand,.wrap{min-width:0;overflow-wrap:anywhere}
+.product .meta{flex-wrap:wrap}.product .pic img{object-fit:contain;display:block;min-height:0}
+.product .pic{background:#1b2223;grid-template-rows:100%}
+.brand{max-width:245px}.brand [data-brand]{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brand small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.drawer{height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+#filters{display:flex;flex-wrap:wrap}#filters .holo-cat{min-height:40px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+@media(max-width:980px){header .brand{display:block;width:calc(100% - 155px)}header nav{width:100%;max-width:none;display:flex;gap:4px;flex-wrap:wrap}header nav a:not(.keep),header #myOrders{display:flex;align-items:center;min-height:36px;font-size:13px;padding:2px 3px}input,textarea,select{font-size:16px!important}.hero-grid{gap:22px}.adminLink{font-size:13px;padding:10px 14px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
+@media(max-height:520px){header{position:relative!important}.adminLink{padding:8px 12px}}
+</style><style>body{background:#f8f6f0;color:#192f2a;--cyan:#18614d;--muted:#50625c;--line:#d5ded6;--txt:#182d27}
+body>header{background:#fffef9;box-shadow:none;border-bottom:1px solid #daded6}
+body>header nav a:not(.keep),body>header #myOrders{color:#223f37;font-weight:600}
+body>header nav a.current,body>header nav a:hover{color:#ae3f20;background:#f9e8dd}
+.brand{font-size:21px;letter-spacing:.08em}.brand:before{content:'◈';margin-right:7px;color:#c54a24}
+.brand small{letter-spacing:.05em}
+body:before{display:none}
+.hero{background:#e2ebdf;padding:0;min-height:0;overflow:hidden}
+.hero-grid{width:min(1360px,100%);gap:0;grid-template-columns:1fr 1fr}
+.hero-grid>.reveal{padding:clamp(28px,5vw,74px);opacity:1;transform:none}
+.studio{border-radius:0;max-width:none;align-self:stretch;display:grid;align-items:center;background:radial-gradient(ellipse at 30% 18%,#fff2d7,#d6ac8b)}
+.studio b{color:#fff;left:5%;bottom:6%;border-radius:50px;background:#193d32}
+#heroTitle{font:500 clamp(42px,5.3vw,82px)/1.01 Georgia,serif;letter-spacing:-.055em;color:#173c31;margin:16px 0}
+#heroText{font-size:clamp(16px,1.3vw,19px);color:#36544b;line-height:1.55}
+body .eyebrow{color:#a0391f;font-weight:750}
+body .btn.primary,body #cartBtn,.adminLink{background:#154c3d;color:white!important;border-radius:28px}
+.hero .btn.primary{background:#b63d1d;padding:16px 24px}
+body h2{letter-spacing:-.04em}
+#shelf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.shelfhead{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}
+.shelfhead h2{margin:0}.shelfhead a{font-weight:bold;text-decoration:underline}
+.product,.card,.feature-pill,#review,.inspire,.orbit-card,.step,.feature-card{color:#193b31;background:#fff;border:1px solid #dbe0d8;box-shadow:none;overflow-wrap:anywhere}
+.product .info{padding:16px}.product p,.card p,.feature-pill span,body p,#review p,.inspire p{color:#50625c}
+.product small,.product .price{color:#175541}
+.product .meta{flex-wrap:wrap}.product .meta .btn{font-size:14px;padding:12px 15px}
+body .product .pic{background:#eee9df;position:relative}
+.product .pic svg{height:100%;width:100%;max-height:210px}
+#review input,#review textarea,.search,.ghost-btn,body #filters .holo-cat{background:#fff;color:#183b31;border:1px solid #c9d4ce}
+body #filters .holo-cat.active,body #filters .holo-cat.active .hc-name{color:white;background:#154c3d}
+#filters .hc-name{color:inherit}.holo-shell:before,.holo-shell:after{display:none}
+body .drawer,#orderWindow{background:#172d28;color:#fff;--line:#465d53;--cyan:#b5edca}
+.drawer p,#orderWindow p,.drawer small,.drawer h3{color:#f1f8f2}
+.drawer .primary,#orderWindow .primary{background:#aff5ce;color:#0b241c!important}
+.footer{background:#153a30;color:white}.footer a{color:white!important}
+#entries strong{color:#97531c}.feature-title,.feature-title span{color:#183e33!important;-webkit-text-fill-color:#183e33}
+@media(max-width:980px){#shelf{grid-template-columns:repeat(2,minmax(0,1fr))}.hero-grid{grid-template-columns:1fr 1fr}.hero-grid>.reveal{padding:26px}.hero-actions{margin-top:16px}}
+@media(max-width:700px){.hero-grid{grid-template-columns:1fr}.hero-grid>.reveal{padding:26px 20px}.studio canvas{height:248px;object-fit:contain}.studio b{font-size:12px}.shelfhead h2{font-size:26px}.shelfhead a{font-size:13px}#shelf{gap:10px}#shelf .info{padding:10px}#shelf .pic{height:140px}#shelf .info h3{font-size:17px}#shelf .meta .btn{width:100%;font-size:13px;padding:11px 5px}}
+@media(max-width:355px){#shelf{grid-template-columns:1fr}}
+</style><script>
+function illustration(p){
+ const palette=['#cd6741','#397769','#466785','#957246']
+ const colors=palette[parseInt(p.id.slice(1))%4]||palette[1]
+ const shapes={
+ p8:'M75 26 Q95 70 62 100 Q40 132 66 158 H134 Q160 132 138 100 Q105 70 125 26Z',
+ p13:'M54 52 Q100 8 146 52 L140 63 Q100 43 108 68 V142 L160 150 V160 H40 V150 L92 142 V68 Q100 43 60 63Z',
+ p15:'M100 18 174 56 174 138 100 177 26 138 26 56Z M26 56 100 94 174 56 M100 94V177',
+ p9:'M28 105 H172 V146 H28Z M47 105 V76 Q60 58 73 76 V105 M87 105 V76 Q100 58 113 76 V105 M127 105 V76 Q140 58 153 76 V105'
+ }
+ const path=shapes[p.id]||'M100 27 166 62V138L100 173 34 138V62Z M34 62 100 98 166 62 M100 98V173'
+ return '<svg viewBox="0 0 200 200" role="img" aria-label="Symbolbild"><ellipse cx="106" cy="170" rx="74" ry="9" fill="#192d2415"/><path d="'+path+'" fill="'+colors+'" stroke="#ffffff99" stroke-width="2" stroke-linejoin="round"/></svg>'
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ const shelf=document.getElementById('shelf')
+ if(!shelf)return
+ const products=loadData().products
+ const pick=['p8','p13','p15','p9'].map(id=>products.find(p=>p.id===id)).filter(Boolean)
+ for(const p of [...new Set([...products.filter(p=>p.image),...pick,...products])].slice(0,4)){
+ const el=document.createElement('article');el.className='product'
+ el.innerHTML='<div class="pic">'+(p.image?'<img alt="" src="'+p.image+'">':illustration(p))+'</div><div class="info"><small>'+esc(p.cat)+'</small><h3>'+esc(p.name)+'</h3><div class="meta"><span class="price">'+money(p.price)+'</span><button class="btn primary" data-add-product="'+p.id+'">+ Warenkorb</button></div></div>'
+ shelf.append(el)
+ }
+})
+</script>
+</head>
+<body id="start"><div class="cursor-ring"></div><div class="cursor-dot"></div>
+<header><div class="wrap nav">
+  <a class="brand" href="index.html"><span data-brand>FORMORA</span><small data-tagline>3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR</small></a>
+  <nav>
+    <a class="current" href="index.html">Start</a>
+    <a href="shop.html">Shop</a><a href="highlights.html">Highlights</a><a href="so-gehts.html">So geht’s</a>
+    
+    <a href="impressum.html">Impressum</a><button id="cartBtn" class="ghost-btn keep">Warenkorb <span id="count">0</span></button>
+  </nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap hero-grid">
+  <div class="reveal">
+    <div class="eyebrow">3D-Druck aus der Manufaktur</div>
+    <h1 id="heroTitle">Aus Ideen werden<br><span class="hero-highlight">echte Dinge.</span></h1>
+    <p id="heroText">Besondere 3D-Drucke, praktische Lösungen und individuelle Designs – gemacht für Menschen, die nicht einfach irgendetwas von der Stange wollen.</p>
+    <div class="hero-actions"><a class="btn primary" href="shop.html">Produkte entdecken →</a></div>
+
+
+  </div><a class="studio" href="shop.html?q=Vase"><canvas width="1000" height="850" aria-label="Illustration geriffelter Designvasen"></canvas><b>Design Vase entdecken ↗</b></a>
 <script>
-const state=__CATALOG__, $=id=>document.getElementById(id), editor=$('editor'),edit=$('edit')
-let active=null,image='',saving=false
-function add(parent,tag,text){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
-function draw(){
- const list=$('list'),q=$('find').value.trim().toLowerCase()
- list.replaceChildren();$('amount').textContent=state.data.products.length
- for(const p of state.data.products){
- if(!(p.name+' '+p.cat).toLowerCase().includes(q))continue
- const row=add(list,'div','');row.className='entry'
- if(p.image){const img=add(row,'img','');img.alt='';img.loading='lazy';img.src=p.image}else add(row,'div',p.name[0]).className='blank'
- const info=add(row,'div','');add(info,'b',p.name);add(info,'small',p.cat)
- add(row,'strong',p.price.toLocaleString('de-DE',{style:'currency',currency:'EUR'}))
- add(row,'button','Bearbeiten').onclick=()=>openEditor(p)
+(()=>{
+const c=document.querySelector('.studio canvas').getContext('2d')
+function vase(x,y,w,h,base,twist){
+c.save();c.translate(x,y)
+c.filter='blur(20px)';c.fillStyle='#241e1590';c.beginPath();c.ellipse(65,0,w*1.25,28,0,0,7);c.fill();c.filter='none'
+for(let j=0;j<h;j++){
+const t=j/h,r=w*(.62+.42*Math.sin(Math.PI*t)-.28*Math.sin(2*Math.PI*t)),a=(t-.6)*.18
+for(let i=-Math.floor(r);i<=r;i++){
+const u=i/r,z=Math.sqrt(1-u*u),theta=Math.asin(u),phi=theta*42+t*twist
+const light=(.52+.44*z-.28*u+.16*Math.sin(phi)+.07*Math.cos(phi))*(j%3===0?.95:1)
+c.fillStyle='rgb('+base.map(k=>Math.round(k*light)).join(',')+')'
+c.fillRect(i,Math.round(j-h+z*r*a),1,3)
+}}
+c.beginPath();c.ellipse(0,-h,.62*w,.068*w,0,0,7);c.fillStyle='#211e1b';c.fill();c.strokeStyle='rgb('+base.join(',')+')';c.lineWidth=7;c.stroke();c.restore()}
+vase(570,680,200,578,[57,111,93],24)
+vase(300,719,137,348,[224,198,160],-15)
+})()
+</script>
+
+</div></section>
+<section class="wrap"><div class="shelfhead"><h2>Unsere Auswahl</h2><a href="shop.html">Alle Produkte →</a></div><div id="shelf"></div></section></main>
+
+<div id="overlay" class="overlay"></div>
+<aside id="drawer" class="drawer">
+  <div style="display:flex;justify-content:space-between;align-items:center"><h3>Warenkorb</h3><button id="closeCart" class="ghost-btn">Schließen</button></div>
+  <div style="font-size:12px;color:#95a6b8;margin:0 0 12px">✓ Warenkorb bleibt auf diesem Gerät gespeichert</div><div id="items"></div>
+  <div style="display:flex;justify-content:space-between;font-size:20px;margin:22px 0"><b>Gesamt</b><b id="sum">0,00 €</b></div>
+  <button id="order" class="btn primary" style="width:100%">Auswahl herunterladen</button>
+</aside><footer class="footer"><div class="wrap">FORMORA · 3D-Manufaktur · <a href="impressum.html" style="color:#6cf7ff;text-decoration:underline">Impressum</a> </div></footer>
+<script>
+document.addEventListener("DOMContentLoaded",()=>{const d=loadData();if(!document.getElementById("heroTitle"))return;document.getElementById("heroTitle").textContent=d.heroTitle;document.getElementById("heroText").textContent=d.heroText})
+</script>
+<script>
+const DEFAULT_DATA = ({"revision":0,"data":{"brand":"FORMORA","tagline":"3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR","heroTitle":"Du denkst es. Wir drucken es.","heroText":"3D-Druck für Modellbau, Figuren, Ersatzteile, Technik, Deko, Haushalt und personalisierte Ideen.","email":"","products":[{"id":"p1","cat":"Modellbau","name":"Diorama Detail Set","price":14.9,"desc":"Kleine Details und Zubehörteile für Modellbau-Projekte.","image":""},{"id":"p2","cat":"Modellbau","name":"Fahrzeug Detailteil","price":17.9,"desc":"Detailteil für Fahrzeuge, Panzer und Modellbauprojekte.","image":""},{"id":"p3","cat":"Figuren","name":"Fantasy Büste","price":28.9,"desc":"3D-gedruckte Büste zum Sammeln, Bemalen oder Verschenken.","image":""},{"id":"p4","cat":"Figuren","name":"Miniaturen Set","price":19.9,"desc":"Mehrere kleine Figuren als Demo-Produkt.","image":""},{"id":"p5","cat":"Ersatzteile","name":"Ersatzclip Set","price":6.9,"desc":"Praktische Ersatzclips als Beispiel für funktionalen 3D-Druck.","image":""},{"id":"p6","cat":"Technik","name":"Universal Adapter","price":12.9,"desc":"Adapter, Halterungen und technische Bauteile.","image":""},{"id":"p7","cat":"Technik","name":"Controller Dock","price":18.9,"desc":"Schlichter Halter für Controller und Gaming-Zubehör.","image":""},{"id":"p8","cat":"Deko","name":"Design Vase","price":22.9,"desc":"Geometrische Vase mit moderner Oberflächenstruktur.","image":""},{"id":"p9","cat":"Haushalt","name":"Kabel Organizer","price":8.9,"desc":"Kleine Ordnungshilfe für Arbeitsplatz und Zuhause.","image":""},{"id":"p10","cat":"Haushalt","name":"Werkzeughalter","price":16.9,"desc":"3D-gedruckter Halter für Werkstatt oder Hobbyraum.","image":""},{"id":"p11","cat":"Personalisiert","name":"Namensschild Custom","price":13.9,"desc":"Personalisiertes Schild mit Wunschname oder kurzem Text.","image":""},{"id":"p12","cat":"Personalisiert","name":"Logo Schlüsselanhänger","price":9.9,"desc":"Schlüsselanhänger mit individuellem Namen oder Logo.","image":""},{"id":"p13","cat":"Gaming","name":"Headset Stand Pro","price":21.9,"desc":"Futuristischer Stand für Headsets mit cleanem FORMORA Look.","image":""},{"id":"p14","cat":"Gaming","name":"Desk Token Set","price":11.9,"desc":"Kleine 3D-Objekte und Marker für Gaming- und Desk-Setups.","image":""},{"id":"p15","cat":"Geschenke","name":"Message Cube","price":16.9,"desc":"Personalisierbarer Würfel mit Name, Datum oder kurzer Botschaft.","image":""},{"id":"p16","cat":"Geschenke","name":"Mini Memory Plaque","price":18.9,"desc":"Kleine personalisierte Erinnerungsplatte für besondere Momente.","image":""}]}}).data;
+function loadData(){return DEFAULT_DATA}
+function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
+function money(v){return Number(v||0).toLocaleString("de-DE",{style:"currency",currency:"EUR"})}
+let cart=[];
+const CART_KEY="formoraPagesCart_v1";
+const CART_DB="formoraShopDB";
+const CART_STORE="state";
+
+function readLocalCart(){
+  try{
+    const keys=[CART_KEY,"formoraCart_v2","formoraCart"];
+    for(const key of keys){
+      const raw=localStorage.getItem(key);
+      if(raw){
+        const parsed=JSON.parse(raw);
+        if(Array.isArray(parsed)) return parsed;
+      }
+    }
+  }catch(e){}
+  return [];
+}
+
+function openCartDB(){
+  return new Promise((resolve,reject)=>{
+    if(!("indexedDB" in window)) return reject(new Error("no indexedDB"));
+    const req=indexedDB.open(CART_DB,1);
+    req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains(CART_STORE))db.createObjectStore(CART_STORE)};
+    req.onsuccess=()=>resolve(req.result);
+    req.onerror=()=>reject(req.error);
+  });
+}
+
+async function readDBCart(){
+  try{
+    const db=await openCartDB();
+    return await new Promise(resolve=>{
+      const tx=db.transaction(CART_STORE,"readonly");
+      const req=tx.objectStore(CART_STORE).get(CART_KEY);
+      req.onsuccess=()=>resolve(Array.isArray(req.result)?req.result:[]);
+      req.onerror=()=>resolve([]);
+    });
+  }catch(e){return []}
+}
+
+async function writeDBCart(){
+  try{
+    const db=await openCartDB();
+    await new Promise(resolve=>{
+      const tx=db.transaction(CART_STORE,"readwrite");
+      tx.objectStore(CART_STORE).put(cart,CART_KEY);
+      tx.oncomplete=()=>resolve();
+      tx.onerror=()=>resolve();
+    });
+  }catch(e){}
+}
+
+function saveCart(){
+  try{
+    const raw=JSON.stringify(cart);
+    localStorage.setItem(CART_KEY,raw);
+    localStorage.setItem("formoraCart_v2",raw);
+    localStorage.setItem("formoraCart",raw);
+  }catch(e){}
+  writeDBCart();
+}
+
+async function restoreCart(){
+  const local=readLocalCart();
+  const db=await readDBCart();
+  let present=false;try{present=localStorage.getItem(CART_KEY)!==null}catch{} cart=present?readLocalCart():(local.length?local:db);
+  if(!Array.isArray(cart))cart=[];
+ const oldCart=cart;
+ cart=oldCart.flatMap(x=>{const p=DEFAULT_DATA.products.find(i=>i.id===x.id);return p?[{...p,qty:x.qty}]:[]});
+ if(oldCart.length!==cart.length||oldCart.some((x,i)=>x.price!==cart[i]?.price))document.getElementById('items')?.insertAdjacentHTML('beforebegin','<p>Dein Warenkorb wurde an die aktuellen Preise und verfügbaren Produkte angepasst.</p>');
+  saveCart();
+  renderCart();
+}
+
+function clearCartStorage(){
+  cart=[];
+  try{
+    localStorage.removeItem(CART_KEY);
+    localStorage.removeItem("formoraCart_v2");
+    localStorage.removeItem("formoraCart");
+  }catch(e){}
+  writeDBCart();
+  renderCart();
+}
+
+cart=readLocalCart();
+window.addEventListener("storage",e=>{if(e.key===CART_KEY){cart=readLocalCart();renderCart()}});window.addEventListener("pageshow",e=>{if(e.persisted){cart=readLocalCart();renderCart()}});
+
+function addCart(p){const x=cart.find(i=>i.id===p.id);if(x)x.qty++;else cart.push({...p,qty:1});saveCart();renderCart();showCartToast(p.name)}
+function renderCart(){
+  const count=document.getElementById("count"),items=document.getElementById("items"),sum=document.getElementById("sum");
+  if(!count||!items||!sum)return;
+  count.textContent=cart.reduce((a,x)=>a+x.qty,0);
+  sum.textContent=money(cart.reduce((a,x)=>a+x.price*x.qty,0));
+  if(!cart.length){items.innerHTML="<p>Dein Warenkorb ist noch leer.</p>";return}
+  items.innerHTML="";
+  cart.forEach(x=>{
+    const row=document.createElement("div");row.className="cartrow";
+    row.innerHTML=`<div><b>${esc(x.name)}</b><br><small>${money(x.price)} pro Stück</small></div><div style="text-align:right"><b>${money(x.price*x.qty)}</b><div class="cart-controls"><button data-act="dec" data-id="${x.id}">−</button><button disabled>${x.qty}</button><button data-act="inc" data-id="${x.id}">+</button><button data-act="del" data-id="${x.id}">×</button></div></div>`;
+    items.appendChild(row)
+  })
+}
+function showCartToast(name){
+  let t=document.getElementById("cartToast");
+  if(!t){t=document.createElement("div");t.id="cartToast";t.className="cart-toast";document.body.appendChild(t)}
+  t.textContent="✓ "+name+" wurde zum Warenkorb hinzugefügt";
+  t.classList.add("show");
+  clearTimeout(window.__cartToastTimer);
+  window.__cartToastTimer=setTimeout(()=>t.classList.remove("show"),1800);
+}
+function openCart(){document.getElementById("drawer")?.classList.add("open");document.getElementById("overlay")?.classList.add("show")}
+function closeCart(){document.getElementById("drawer")?.classList.remove("open");document.getElementById("overlay")?.classList.remove("show")}
+document.addEventListener("click",e=>{
+  const add=e.target.closest("[data-add-product]");if(add){const d=loadData();const p=d.products.find(x=>x.id===add.dataset.addProduct);if(p)addCart(p)}
+  const act=e.target.closest("[data-act]");if(act){const x=cart.find(i=>i.id===act.dataset.id);if(!x)return;if(act.dataset.act==="inc")x.qty++;if(act.dataset.act==="dec")x.qty--;if(act.dataset.act==="del"||x.qty<=0)cart=cart.filter(i=>i.id!==act.dataset.id);saveCart();renderCart()}
+});
+document.addEventListener("DOMContentLoaded",()=>{
+  const d=loadData();
+  document.querySelectorAll("[data-brand]").forEach(x=>x.textContent=d.brand);
+  document.querySelectorAll("[data-tagline]").forEach(x=>x.textContent=d.tagline);
+  document.getElementById("cartBtn")?.addEventListener("click",openCart);
+  document.getElementById("closeCart")?.addEventListener("click",closeCart);
+  document.getElementById("overlay")?.addEventListener("click",closeCart);
+  const order=document.getElementById("order");
+  if(order)order.onclick=()=>window.checkout();
+  const obs=new IntersectionObserver(entries=>entries.forEach(en=>{if(en.isIntersecting)en.target.classList.add("show")}),{threshold:.12});
+  document.querySelectorAll(".reveal").forEach(el=>obs.observe(el));
+  if(matchMedia("(pointer:fine)").matches){
+    const ring=document.querySelector(".cursor-ring"),dot=document.querySelector(".cursor-dot");
+    let rx=0,ry=0,mx=0,my=0;
+    addEventListener("mousemove",e=>{mx=e.clientX;my=e.clientY;dot.style.left=mx+"px";dot.style.top=my+"px"});
+    function loop(){rx+=(mx-rx)*.18;ry+=(my-ry)*.18;ring.style.left=rx+"px";ring.style.top=ry+"px";requestAnimationFrame(loop)}loop();
+    document.querySelectorAll("a,button,input,select,textarea,.product,.card").forEach(el=>{
+      el.addEventListener("mouseenter",()=>document.body.classList.add("cursor-hover"));
+      el.addEventListener("mouseleave",()=>document.body.classList.remove("cursor-hover"));
+    });
+    addEventListener("mousedown",()=>document.body.classList.add("cursor-down"));addEventListener("mouseup",()=>document.body.classList.remove("cursor-down"));
+  }
+  renderCart();
+  restoreCart();
+});
+</script><script>
+ window.checkout=()=>{
+ if(!cart.length)return alert('Dein Warenkorb ist leer.')
+ const text=['FORMORA – Meine Auswahl','',...cart.map(p=>p.qty+' × '+p.name+' · '+money(p.qty*p.price)),'','Gesamt: '+money(cart.reduce((s,p)=>s+p.qty*p.price,0)),'','Diese Liste wurde auf deinem Gerät erstellt. Es wurde keine Bestellung abgeschickt.'].join('\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+ link.download='FORMORA-Auswahl.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
  }
- if(!list.children.length)add(list,'p','Keine Produkte gefunden.').style.padding='16px'
-}
-function settings(){for(const e of $('settings').elements)if(e.name)e.value=state.data[e.name]||''}
-function preview(src){image=src;$('photoBox').style.display=src?'flex':'none';if(src)$('preview').src=src;else $('preview').removeAttribute('src')}
-function openEditor(p){
- active=p;editor.reset();$('error').textContent='';$('heading').textContent=p?'Produkt bearbeiten':'Produkt hinzufügen'
- $('delete').hidden=!p
- for(const k of ['name','cat','price','desc'])editor.elements.namedItem(k).value=k==='price'&&p?p.price.toFixed(2).replace('.',','):p?.[k]||''
- $('categories').replaceChildren(...Array.from(new Set(state.data.products.map(x=>x.cat)),c=>new Option(c,c)))
- preview(p?.image||'');edit.showModal()
-}
-async function request(path,body){
- const r=await fetch('/api/'+path,{method:'POST',headers:{'Content-Type':typeof body==='string'?'application/json':'image/jpeg'},body})
- if(!r.ok)throw Error(r.status===409?'Der Katalog wurde inzwischen geändert. Bitte neu laden.':r.status===403?'Bitte erneut mit dem Inhaberkonto anmelden.':'Speichern fehlgeschlagen. Prüfe Eingaben, Bildgröße und Sonderzeichen wie < oder >.')
- return r.json()
-}
-async function persist(data){
- if(saving)return
- saving=true
- const out=edit.open?$('error'):$('notice')
- out.textContent='Wird gespeichert …'
- try{
- const result=await request('catalog',JSON.stringify({revision:state.revision,data}))
- state.revision=result.revision;state.data=data
- if(edit.open)edit.close()
- draw();$('notice').textContent='Gespeichert. Die Änderungen sind jetzt im Shop sichtbar.'
- return true
- }catch(e){out.textContent=e.message}finally{saving=false}
-}
-function dataURL(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})}
-async function resize(file){
- const img=new Image();img.src=await dataURL(file);await img.decode()
- const c=document.createElement('canvas'),ctx=c.getContext('2d')
- for(const size of [1440,1080,800,540]){
- const ratio=Math.min(1,size/Math.max(img.width,img.height))
- c.width=Math.max(1,Math.round(img.width*ratio));c.height=Math.max(1,Math.round(img.height*ratio))
- ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height)
- const blob=await new Promise(r=>c.toBlob(r,'image/jpeg',.84))
- if(blob&&blob.size<600000)return blob
- }
- throw Error('Bild zu groß')
-}
-$('file').onchange=async e=>{
- const file=e.target.files[0];if(!file)return
- $('save').disabled=true;$('error').textContent='Bild wird vorbereitet …'
- try{const blob=await resize(file);if(file===e.target.files[0]){preview(await dataURL(blob));$('error').textContent=''}}catch{$('error').textContent='Bild konnte nicht geladen werden. Bitte JPG oder PNG auswählen.'}finally{$('save').disabled=false}
-}
-$('removePhoto').onclick=()=>{preview('');$('file').value=''}
-$('cancel').onclick=()=>edit.close()
-$('find').oninput=draw;$('create').onclick=()=>openEditor(null)
-$('delete').onclick=async()=>{if(active&&confirm('„'+active.name+'“ aus dem Shop löschen?'))await persist({...state.data,products:state.data.products.filter(p=>p.id!==active.id)})}
-async function upload(src){if(!src||src.startsWith('/photo/'))return src||''
- if(!src.startsWith('data:image/'))throw Error('Bitte Bilder als Dateien hochladen.')
- return (await request('photo',await resize(await (await fetch(src)).blob()))).image}
-editor.onsubmit=async e=>{
- e.preventDefault()
- const p=Object.fromEntries(new FormData(editor))
- if(!/^\d{1,6}([.,]\d{1,2})?$/.test(p.price.trim())||+p.price.replace(',','.')>100000){$('error').textContent='Bitte einen gültigen Preis eingeben, z. B. 19,90.';return}
- p.price=+p.price.replace(',','.');p.name=p.name.trim();p.cat=p.cat.trim();p.id=active?.id||crypto.randomUUID()
- $('save').disabled=true;$('error').textContent='Wird gespeichert …'
- try{p.image=await upload(image)
- const products=active?state.data.products.map(x=>x.id===p.id?p:x):[p,...state.data.products]
- if(await persist({...state.data,products})){$('find').value='';draw()}
- }catch(err){$('error').textContent=err.message}finally{$('save').disabled=false}
-}
-$('settings').onsubmit=e=>{e.preventDefault();persist({...state.data,...Object.fromEntries(new FormData(e.target))})}
-$('backup').onclick=async()=>{
- try{const d=structuredClone(state.data)
- for(const p of d.products)if(p.image){const r=await fetch(p.image);if(!r.ok)throw Error();p.image=await dataURL(await r.blob())}
- const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d)],{type:'application/json'}));a.download='formora-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
- }catch{$('notice').textContent='Backup konnte nicht erstellt werden.'}}
-$('restore').onchange=async e=>{
- const f=e.target.files[0];if(!f||!confirm('Aktuellen Katalog und Einstellungen durch diese Sicherung ersetzen?'))return
- try{const d=JSON.parse(await f.text());for(const p of d.products)p.image=await upload(p.image);if(await persist(d))settings()}catch(err){$('notice').textContent='Import fehlgeschlagen. '+err.message}finally{e.target.value=''}}
-draw();settings()
-</script></body></html>
+ </script></body></html>

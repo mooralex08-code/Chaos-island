@@ -217,7 +217,7 @@ body:has(.drawer.open) .adminLink{display:none}
 .drawer{height:100dvh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
 #filters{display:flex;flex-wrap:wrap}#filters .holo-cat{min-height:40px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
 @media(max-width:980px){header .brand{display:block;width:calc(100% - 155px)}header nav{width:100%;max-width:none;display:flex;gap:4px;flex-wrap:wrap}header nav a:not(.keep),header #myOrders{display:flex;align-items:center;min-height:36px;font-size:13px;padding:2px 3px}input,textarea,select{font-size:16px!important}.hero-grid{gap:22px}.adminLink{font-size:13px;padding:10px 14px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
+@media(max-width:560px){header nav{display:grid;grid-template-columns:repeat(2,1fr);gap:2px;margin-top:8px}header nav a:not(.keep),header #myOrders{justify-content:center;min-height:34px}header .nav{padding-bottom:6px}.products{grid-template-columns:1fr}#products .pic{height:clamp(185px,57vw,275px)}#review{padding:16px}.drawer{padding-inline:14px}.cartrow{grid-template-columns:1fr}.cart-controls{flex-wrap:wrap}#bewertungen{scroll-margin-top:155px}#orderWindow{padding:15px}#heroTitle{font-size:clamp(36px,10vw,50px)}}
 @media(max-height:520px){header{position:relative!important}.adminLink{padding:8px 12px}}
 </style><style>body{background:#f8f6f0;color:#192f2a;--cyan:#18614d;--muted:#50625c;--line:#d5ded6;--txt:#182d27}
 body>header{background:#fffef9;box-shadow:none;border-bottom:1px solid #daded6}
@@ -283,14 +283,14 @@ document.addEventListener('DOMContentLoaded',()=>{
 })
 </script>
 </head>
-<body><div class="cursor-ring"></div><div class="cursor-dot"></div>
+<body id="start"><div class="cursor-ring"></div><div class="cursor-dot"></div>
 <header><div class="wrap nav">
   <a class="brand" href="index.html"><span data-brand>FORMORA</span><small data-tagline>3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR</small></a>
   <nav>
     <a href="index.html">Start</a>
     <a class="current" href="shop.html">Shop</a><a href="highlights.html">Highlights</a><a href="so-gehts.html">So geht’s</a>
     
-    <a href="https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/#bewertungen">Bewertungen</a><button id="myOrders"><span>Meine </span>Bestellungen</button><button id="cartBtn" class="ghost-btn keep">Warenkorb <span id="count">0</span></button>
+    <a href="impressum.html">Impressum</a><button id="cartBtn" class="ghost-btn keep">Warenkorb <span id="count">0</span></button>
   </nav>
 </div></header>
 
@@ -314,9 +314,9 @@ document.addEventListener('DOMContentLoaded',()=>{
   <div style="display:flex;justify-content:space-between;align-items:center"><h3>Warenkorb</h3><button id="closeCart" class="ghost-btn">Schließen</button></div>
   <div class="cart-save-note">✓ Warenkorb bleibt auf diesem Gerät gespeichert</div><div id="items"></div>
   <div style="display:flex;justify-content:space-between;font-size:20px;margin:22px 0"><b>Gesamt</b><b id="sum">0,00 €</b></div>
-  <button id="order" class="btn primary" style="width:100%">Weiter zum privaten Shop ↗</button><button id="clearCart" class="ghost-btn danger-lite">Warenkorb leeren</button>
+  <button id="order" class="btn primary" style="width:100%">Auswahl herunterladen</button><button id="clearCart" class="ghost-btn danger-lite">Warenkorb leeren</button>
 </aside>
-<section id="bewertungen" class="wrap"><h2>Bewertungen</h2><p>Bewertungen lesen oder deine Erfahrung im privaten Shop teilen.</p><a class="btn primary" href="https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/#bewertungen">Zu den Bewertungen ↗</a></section><footer class="footer"><div class="wrap">FORMORA · Shop · <a href="impressum.html" style="color:#6cf7ff;text-decoration:underline">Impressum</a></div></footer><script>
+<footer class="footer"><div class="wrap">FORMORA · Shop · <a href="impressum.html" style="color:#6cf7ff;text-decoration:underline">Impressum</a></div></footer><script>
 const DEFAULT_DATA = ({"revision":0,"data":{"brand":"FORMORA","tagline":"3D-MANUFAKTUR · IDEEN WERDEN GREIFBAR","heroTitle":"Du denkst es. Wir drucken es.","heroText":"3D-Druck für Modellbau, Figuren, Ersatzteile, Technik, Deko, Haushalt und personalisierte Ideen.","email":"","products":[{"id":"p1","cat":"Modellbau","name":"Diorama Detail Set","price":14.9,"desc":"Kleine Details und Zubehörteile für Modellbau-Projekte.","image":""},{"id":"p2","cat":"Modellbau","name":"Fahrzeug Detailteil","price":17.9,"desc":"Detailteil für Fahrzeuge, Panzer und Modellbauprojekte.","image":""},{"id":"p3","cat":"Figuren","name":"Fantasy Büste","price":28.9,"desc":"3D-gedruckte Büste zum Sammeln, Bemalen oder Verschenken.","image":""},{"id":"p4","cat":"Figuren","name":"Miniaturen Set","price":19.9,"desc":"Mehrere kleine Figuren als Demo-Produkt.","image":""},{"id":"p5","cat":"Ersatzteile","name":"Ersatzclip Set","price":6.9,"desc":"Praktische Ersatzclips als Beispiel für funktionalen 3D-Druck.","image":""},{"id":"p6","cat":"Technik","name":"Universal Adapter","price":12.9,"desc":"Adapter, Halterungen und technische Bauteile.","image":""},{"id":"p7","cat":"Technik","name":"Controller Dock","price":18.9,"desc":"Schlichter Halter für Controller und Gaming-Zubehör.","image":""},{"id":"p8","cat":"Deko","name":"Design Vase","price":22.9,"desc":"Geometrische Vase mit moderner Oberflächenstruktur.","image":""},{"id":"p9","cat":"Haushalt","name":"Kabel Organizer","price":8.9,"desc":"Kleine Ordnungshilfe für Arbeitsplatz und Zuhause.","image":""},{"id":"p10","cat":"Haushalt","name":"Werkzeughalter","price":16.9,"desc":"3D-gedruckter Halter für Werkstatt oder Hobbyraum.","image":""},{"id":"p11","cat":"Personalisiert","name":"Namensschild Custom","price":13.9,"desc":"Personalisiertes Schild mit Wunschname oder kurzem Text.","image":""},{"id":"p12","cat":"Personalisiert","name":"Logo Schlüsselanhänger","price":9.9,"desc":"Schlüsselanhänger mit individuellem Namen oder Logo.","image":""},{"id":"p13","cat":"Gaming","name":"Headset Stand Pro","price":21.9,"desc":"Futuristischer Stand für Headsets mit cleanem FORMORA Look.","image":""},{"id":"p14","cat":"Gaming","name":"Desk Token Set","price":11.9,"desc":"Kleine 3D-Objekte und Marker für Gaming- und Desk-Setups.","image":""},{"id":"p15","cat":"Geschenke","name":"Message Cube","price":16.9,"desc":"Personalisierbarer Würfel mit Name, Datum oder kurzer Botschaft.","image":""},{"id":"p16","cat":"Geschenke","name":"Mini Memory Plaque","price":18.9,"desc":"Kleine personalisierte Erinnerungsplatte für besondere Momente.","image":""}]}}).data;
 function loadData(){return DEFAULT_DATA}
 function esc(s){return String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;')}
@@ -497,10 +497,11 @@ document.addEventListener("DOMContentLoaded",()=>{
 });
 </script>
 <script>
- document.getElementById('myOrders').onclick=()=>location.href='https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/shop.html#bestellungen'
  window.checkout=()=>{
  if(!cart.length)return alert('Dein Warenkorb ist leer.')
- const rows=cart.map(p=>[p.id,p.qty])
- if(confirm('Für die Anfrage wechselst du zum privaten FORMORA-Shop. Dort bitte anmelden und die Auswahl bestätigen. Der Warenkorb auf GitHub bleibt separat gespeichert.'))location.href='https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/shop.html#auswahl='+encodeURIComponent(JSON.stringify(rows))
+ const text=['FORMORA – Meine Auswahl','',...cart.map(p=>p.qty+' × '+p.name+' · '+money(p.qty*p.price)),'','Gesamt: '+money(cart.reduce((s,p)=>s+p.qty*p.price,0)),'','Diese Liste wurde auf deinem Gerät erstellt. Es wurde keine Bestellung abgeschickt.'].join('\n')
+ const link=document.createElement('a')
+ link.href=URL.createObjectURL(new Blob([text],{type:'text/plain;charset=utf-8'}))
+ link.download='FORMORA-Auswahl.txt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),3000)
  }
- </script><a class="adminLink" href="https://formora-studio-83f6.spicy-dell-5915.chatgpt.site/admin.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0110 0v3M12 14v4"/></svg>Admin-Login</a></body></html>
+ </script></body></html>
