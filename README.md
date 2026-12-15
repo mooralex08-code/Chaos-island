@@ -1,15 +1,9 @@
-# CHAOS ARENA
+# CHAOS ARENA – Adventure 2.1
 
-Browser-Partyspiel für PC, Handy und Tablet.
-
-## Veröffentlichung
-1. Ein öffentliches GitHub-Repository namens `chaos-arena` erstellen.
-2. `index.html`, `README.md` und optional `.nojekyll` ins Hauptverzeichnis hochladen.
-3. Settings → Pages → Deploy from a branch → main → / (root) → Save.
-4. Nach dem Deployment: https://DEIN-NAME.github.io/chaos-arena/
+## GitHub Pages
+ZIP entpacken. index.html, README.md und optional .nojekyll direkt in das Repository hochladen (nicht in einen Unterordner). Commit changes. Settings → Pages → Deploy from a branch → main (oder master) → / (root) → Save.
 
 ## Multiplayer
-Bis zu sechs Spieler pro Lobby. Nickname eingeben, Lobby erstellen oder mit sechsstelligen Code beitreten. Der Host startet die Runde. PeerJS wird über unpkg geladen und benötigt Internet sowie einen erreichbaren Signalisierungsdienst. GitHub Pages hostet nur die statische Website. Schulnetzwerke können PeerJS/WebRTC blockieren. Geräteübergreifender Multiplayer wurde nicht praktisch getestet.
+Alle öffnen dieselbe veröffentlichte Spieladresse und laden die neue Version 2.1. Host gibt Nickname ein, erstellt Lobby und wartet auf Online. Gäste geben Nickname und sechsstelligen Code ein. Host bleibt im Browser und startet erst, wenn alle Namen angezeigt werden. Maximal sechs Spieler insgesamt.
 
-## Steuerung
-PC: WASD/Pfeiltasten und Leertaste. Mobil: Touch-Steuerung.
+PeerJS nutzt einen externen Signalisierungsdienst und WebRTC. GitHub Pages hostet nur die statischen Dateien. Internet und erlaubte WebRTC-Verbindungen sind nötig; restriktive Netzwerke oder NAT können direkte Verbindungen verhindern. Kein eigener TURN-Relay eingerichtet. Geräteübergreifende Verbindung nicht getestet. Solo-Fortschritt und Belohnungen werden lokal im Browser gespeichert.
