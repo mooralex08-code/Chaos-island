@@ -1,9 +1,15 @@
-# FORMORA für GitHub Pages
+# CHAOS ARENA
 
-Öffne nach dem Entpacken index.html zur Vorschau. Die neue helle Startseite zeigt zwei Vasen und „Unsere Auswahl“.
+Browser-Partyspiel für PC, Handy und Tablet.
 
-Lade alle HTML-Dateien direkt in das Verzeichnis hoch, das GitHub Pages veröffentlicht. Ersetze die gleichnamigen alten Dateien. Die index.html gehört direkt in dieses Verzeichnis, ohne zusätzlichen Unterordner. Die ZIP-Datei selbst wird von GitHub Pages nicht entpackt.
+## Veröffentlichung
+1. Ein öffentliches GitHub-Repository namens `chaos-arena` erstellen.
+2. `index.html`, `README.md` und optional `.nojekyll` ins Hauptverzeichnis hochladen.
+3. Settings → Pages → Deploy from a branch → main → / (root) → Save.
+4. Nach dem Deployment: https://DEIN-NAME.github.io/chaos-arena/
 
-Dieser Stand enthält den Beispielkatalog mit Symbolbildern, Suche, Kategorien und einem lokalen Warenkorb. Er zeigt keine Live-Daten aus dem privaten Shop. Aktualisierungen im Admin-Bereich erscheinen nur dort. Für Bewertungen, Administration, Aufträge und Bestellstatus führen Links zum privaten Shop mit Anmeldung. Die Bestellanfrage überträgt nach Bestätigung Artikelnummern und Mengen. Die beiden Warenkörbe bleiben getrennt.
+## Multiplayer
+Bis zu sechs Spieler pro Lobby. Nickname eingeben, Lobby erstellen oder mit sechsstelligen Code beitreten. Der Host startet die Runde. PeerJS wird über unpkg geladen und benötigt Internet sowie einen erreichbaren Signalisierungsdienst. GitHub Pages hostet nur die statische Website. Schulnetzwerke können PeerJS/WebRTC blockieren. Geräteübergreifender Multiplayer wurde nicht praktisch getestet.
 
-Vor einer öffentlichen Nutzung die Platzhalter im Impressum prüfen und vervollständigen. Keine privaten Bestelldaten oder Sicherungen auf GitHub hochladen.
+## Steuerung
+PC: WASD/Pfeiltasten und Leertaste. Mobil: Touch-Steuerung.
