@@ -1,9 +1,2 @@
-# CHAOS ARENA – Adventure 2.1
-
-## GitHub Pages
-ZIP entpacken. index.html, README.md und optional .nojekyll direkt in das Repository hochladen (nicht in einen Unterordner). Commit changes. Settings → Pages → Deploy from a branch → main (oder master) → / (root) → Save.
-
-## Multiplayer
-Alle öffnen dieselbe veröffentlichte Spieladresse und laden die neue Version 2.1. Host gibt Nickname ein, erstellt Lobby und wartet auf Online. Gäste geben Nickname und sechsstelligen Code ein. Host bleibt im Browser und startet erst, wenn alle Namen angezeigt werden. Maximal sechs Spieler insgesamt.
-
-PeerJS nutzt einen externen Signalisierungsdienst und WebRTC. GitHub Pages hostet nur die statischen Dateien. Internet und erlaubte WebRTC-Verbindungen sind nötig; restriktive Netzwerke oder NAT können direkte Verbindungen verhindern. Kein eigener TURN-Relay eingerichtet. Geräteübergreifende Verbindung nicht getestet. Solo-Fortschritt und Belohnungen werden lokal im Browser gespeichert.
+# CHAOS ISLAND – Prototyp
+GitHub Pages: index.html und config.js in den Hauptordner hochladen. Solo läuft ohne Firebase. Online benötigt eine registrierte Firebase-Web-App: Projekteinstellungen > Allgemein > App hinzufügen > Web. SDK-Konfiguration in config.js als window.FIREBASE_CONFIG einsetzen (inklusive databaseURL). Authentication > Anmeldemethode > Anonym aktivieren. Die beiliegenden Datenbankregeln sind nur ein Prototyp für vertrauenswürdige Testspieler: angemeldete Teilnehmer können fremde Spielzustände manipulieren. Nicht für öffentliche Nutzung freigeben. Vor öffentlichem Multiplayer sind strengere Regeln und Tests erforderlich. Keine privaten Schlüssel hochladen. Multiplayer ist clientseitig, Loot ist lokal, Treffer und Zeit sind nicht serverautoritativ. Host muss geöffnet bleiben. Spiel auf zwei Geräten testen. Spark-Limits beachten.
