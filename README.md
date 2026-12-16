@@ -1,2 +1,5 @@
 # CHAOS ISLAND – Prototyp
 GitHub Pages: index.html und config.js in den Hauptordner hochladen. Solo läuft ohne Firebase. Online benötigt eine registrierte Firebase-Web-App: Projekteinstellungen > Allgemein > App hinzufügen > Web. SDK-Konfiguration in config.js als window.FIREBASE_CONFIG einsetzen (inklusive databaseURL). Authentication > Anmeldemethode > Anonym aktivieren. Die beiliegenden Datenbankregeln sind nur ein Prototyp für vertrauenswürdige Testspieler: angemeldete Teilnehmer können fremde Spielzustände manipulieren. Nicht für öffentliche Nutzung freigeben. Vor öffentlichem Multiplayer sind strengere Regeln und Tests erforderlich. Keine privaten Schlüssel hochladen. Multiplayer ist clientseitig, Loot ist lokal, Treffer und Zeit sind nicht serverautoritativ. Host muss geöffnet bleiben. Spiel auf zwei Geräten testen. Spark-Limits beachten.
+
+## Kingdom 1.4
+4000 × 3000 Karte, Burg, Dorf, Blumen, Felder, See und Deckung durch Mauern, Häuser und Felsen. Firebase-Konfiguration weiterhin erforderlich.
